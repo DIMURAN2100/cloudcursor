@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "terms": [
     {
       "term": "提示注入",
@@ -1547,6 +1547,20 @@
       "definition": "markdownify-mcp 仓库公告 GHSA-pxwh-pcrm-vrm3 所写的地址校验。公告发布于 2026-11-25T21:24:37Z，修复版本 v1.2.0 约早七分钟。1.1.0 及更早版本中，网页、视频和搜索转写以及 Git 仓库转写所用的校验把主机名交给只识别字面量 IP 的库，域名得不到私网判定；括号形式的 IPv6 字面量和 scp 风格简写也在绕过之列。NVD 编号为 CVE-2026-137308，CVSS 3.1 为 7.4，向量为 AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N，要求用户交互，范围被标为改变。公告没有描述在野利用。校验失败的原因是主机名没有先被解析成地址。不要和术语墙里的「映射地址策略绕过」合成：那里是 IPv4 映射的 IPv6 地址被误判为公网。也不要和只在校验时解析一次、连接时再次解析的 DNS 重绑定合成：这里的库只识别字面量 IP，域名得不到私网判定。",
       "theme": "infra-cve",
       "dimension": "ai-runtime"
+    },
+    {
+      "term": "退役后无修复版本",
+      "en": "No Fix After Retirement",
+      "definition": "Apache 软件基金会于 2026-11-27 13:32 UTC 在 oss-security 公布的 CVE-2026-129817 所写的处置：Apache Submarine 全部版本的 API 认证规则可以被绕过，邮件将严重性标为 critical。编号分配时项目已不受支持，维护者不计划发布修复版本。Attic 页面写明该项目于 2019 年 10 月成为顶级项目，2024 年 5 月退役，2024 年 7 月完成归档，任务是在集群上端到端构建 TensorFlow、PyTorch 等深度学习应用。公告给出的处置是改用替代品，或把实例限制为可信用户可访问。机制在公告里只有一句：API 上的授权规则可以被绕过。邮件和 NVD 都没有描述在野利用；NVD 于 2026-11-27 15:17 UTC 收录同一文本，本次读取没有给出 CVSS 分值，也未见 CVSS 向量。这不是仍在维护的发行版上的补丁窗口。不要和术语墙里的「半套修复」合成：那里是已经有版本、但只封住一条入口；这里没有可以对照的修复版本。也不要把 TensorFlow 或 PyTorch 本身写成这则编号的受影响产品。",
+      "theme": "infra-cve",
+      "dimension": "ai-runtime"
+    },
+    {
+      "term": "威胁测试不放行自主",
+      "en": "Autonomous Execution Withheld",
+      "definition": "Help Net Security 于 2026-11-27 05:00 UTC 报道的 CREST 研究《AI and the Future of Threat-Led Penetration Testing: Capability, Control and Credible Assurance》里，回答执行权限问题的 11 家受监管提供者都不允许人工智能自主执行测试，另有 1 家商业提供者允许。研究基于 26 家提供者的回答和两次圆桌，重点在金融服务。报道称当前实际使用最多的环节是报告和评估，而不是已经替代测试人员。该报道没有给出 CREST 原文链接，比例是 Help Net Security 的转述，也是调查中的自述，不是独立复测，也不是新的法规文本。不要把这 11 家写成 26 家提供者里的 11 家，也不要把那 1 家写成所有商业提供者都允许。不要和术语墙里的「进攻框架暴露」或 11 月 28 日瑞士案件计数合成：那些是公网控制台或已确认案件，这里是受监管测试提供者对执行权的自述。",
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
     }
   ]
 }
