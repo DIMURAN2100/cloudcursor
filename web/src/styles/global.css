@@ -4,28 +4,28 @@
  * ============================================================ */
 
 :root {
-  /* 深色科技风：近黑底、青色信号、细网格 */
-  --bg: #060a12;
-  --bg-2: #0a101c;
-  --surface: #101826;
-  --surface-2: #162033;
-  --paper: #0d1524;
-  --ink: #e7eef8;
-  --ink-dark: #f5f8ff;
-  --muted: #a7bdd4;
-  --muted-dark: #a9bad0;
-  --line: rgba(140, 190, 255, 0.14);
-  --line-strong: rgba(140, 190, 255, 0.3);
-  --signal: #3dd6ff;
-  --signal-dark: #7ee7ff;
-  --signal-dim: rgba(61, 214, 255, 0.12);
-  --on-signal: #041018;
-  --warn: #ffb020;
+  /* 暖黑底、牙白字、一处青瓷色，动作用黄铜。不铺网格。 */
+  --bg: #141216;
+  --bg-2: #1c191f;
+  --surface: #252128;
+  --surface-2: #2e2932;
+  --paper: #1a171c;
+  --ink: #f4efe6;
+  --ink-dark: #faf7f1;
+  --muted: #b3aa9e;
+  --muted-dark: #c8bfb2;
+  --line: rgba(244, 239, 230, 0.12);
+  --line-strong: rgba(244, 239, 230, 0.24);
+  --signal: #8fe3c0;
+  --signal-dark: #c9ffe6;
+  --signal-dim: rgba(143, 227, 192, 0.14);
+  --on-signal: #14241c;
+  --warn: #e4b15a;
 
-  --accent-ai-self: #3dd6ff;
-  --accent-ai-defense: #7aa2ff;
-  --accent-infra: #ffb020;
-  --accent-gov: #c4a6ff;
+  --accent-ai-self: #8fe3c0;
+  --accent-ai-defense: #a9c4ee;
+  --accent-infra: #e4b15a;
+  --accent-gov: #d7b6ea;
 
   --font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
   --font-ui: 'Noto Sans SC', 'PingFang SC', sans-serif;
@@ -66,12 +66,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 80% -10%, rgba(61, 214, 255, 0.16), transparent 32%),
-    linear-gradient(rgba(61, 214, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(61, 214, 255, 0.045) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  background: radial-gradient(circle at 100% 0%, rgba(143, 227, 192, 0.08), transparent 28%);
 }
 
 ::selection {
@@ -113,7 +108,7 @@ img {
   z-index: 40;
   border-bottom: 1px solid var(--line);
   background: rgba(6, 10, 18, 0.82);
-  box-shadow: 0 1px 0 rgba(61, 214, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(244, 239, 230, 0.06);
   backdrop-filter: blur(18px) saturate(140%);
 }
 
@@ -147,7 +142,7 @@ img {
   border-radius: 4px;
   color: var(--on-signal);
   background: var(--signal);
-  box-shadow: 0 0 18px rgba(61, 214, 255, 0.35);
+  box-shadow: none;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
@@ -424,20 +419,11 @@ img {
   padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 82% 50%, rgba(61, 214, 255, 0.1), transparent 28%),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgba(61, 214, 255, 0.05) 80px);
+  background: radial-gradient(circle at 90% 20%, rgba(228, 177, 90, 0.08), transparent 26%);
 }
 
 .page-hero::after {
-  content: 'SYSTEM';
-  position: absolute;
-  right: max(20px, calc((100vw - var(--max)) / 2));
-  top: 1.4rem;
-  color: rgba(61, 214, 255, 0.45);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  content: none;
 }
 
 .page-hero--compact {
