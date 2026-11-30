@@ -14,7 +14,7 @@
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle at 80% 30%, rgba(12, 143, 104, 0.06), transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(61, 214, 255, 0.12), transparent 46%),
     var(--bg);
 }
 
@@ -23,17 +23,17 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 46%, rgba(255,255,255,0.2) 100%),
-    radial-gradient(circle at 74% 46%, rgba(12, 143, 104, 0.1), transparent 30%),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgba(12, 143, 104, 0.04) 80px),
-    repeating-linear-gradient(0deg, transparent 0 79px, rgba(12, 143, 104, 0.03) 80px);
+    linear-gradient(90deg, rgba(6,10,18,0.94) 0%, rgba(6,10,18,0.72) 48%, rgba(6,10,18,0.2) 100%),
+    radial-gradient(circle at 74% 46%, rgba(61, 214, 255, 0.16), transparent 32%),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(61, 214, 255, 0.06) 80px),
+    repeating-linear-gradient(0deg, transparent 0 79px, rgba(61, 214, 255, 0.05) 80px);
 }
 
 .hero__field::before,
 .hero__field::after {
   content: '';
   position: absolute;
-  border: 1px solid rgba(12, 143, 104, 0.14);
+  border: 1px solid rgba(61, 214, 255, 0.22);
   border-radius: 50%;
 }
 
@@ -44,8 +44,8 @@
   top: 50%;
   transform: translateY(-50%);
   box-shadow:
-    0 0 0 80px rgba(12, 143, 104, 0.02),
-    0 0 0 160px rgba(12, 143, 104, 0.015);
+    0 0 0 80px rgba(61, 214, 255, 0.04),
+    0 0 0 160px rgba(61, 214, 255, 0.025);
 }
 
 .hero__field::after {
@@ -62,7 +62,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 42%, rgba(12, 143, 104, 0.08), transparent 58%);
+  background: linear-gradient(105deg, transparent 42%, rgba(61, 214, 255, 0.12), transparent 58%);
   animation: scan 9s ease-in-out infinite;
 }
 
@@ -106,6 +106,7 @@
 .hero__brand {
   margin: 0;
   max-width: 9ch;
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 7vw, 6.4rem);
   font-weight: 600;
@@ -133,7 +134,7 @@
 .hero__lede {
   max-width: 560px;
   margin: 0 0 1.8rem;
-  color: var(--muted);
+  color: #d5e2f2;
   font-size: 0.95rem;
   animation: rise 750ms 260ms ease both;
 }
@@ -175,9 +176,9 @@
 .hero-signal {
   position: relative;
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(10, 18, 32, 0.78);
   backdrop-filter: blur(10px);
-  box-shadow: 0 12px 40px rgba(15, 31, 26, 0.08);
+  box-shadow: 0 0 0 1px rgba(61, 214, 255, 0.08), 0 18px 50px rgba(0, 0, 0, 0.35);
   animation: rise 800ms 240ms ease both;
 }
 
@@ -405,7 +406,7 @@
   top: calc(var(--header-h) + 24px);
   padding: 1.3rem;
   border: 1px solid var(--line-strong);
-  background: linear-gradient(160deg, rgba(12, 143, 104, 0.05), rgba(15, 31, 26, 0.03));
+  background: linear-gradient(160deg, rgba(61, 214, 255, 0.08), rgba(8, 14, 26, 0.4));
 }
 
 .decision-list {
@@ -459,7 +460,7 @@
   margin-top: 0.6rem;
   padding-left: 0.75rem;
   border-left: 1px solid var(--warn);
-  color: #4a3a30;
+  color: var(--ink);
   font-size: 0.76rem;
 }
 
@@ -647,10 +648,10 @@
   padding: 1.6rem;
   overflow: hidden;
   border: 1px solid var(--signal);
-  color: #ffffff;
+  color: var(--ink);
   background:
-    radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.18), transparent 20%),
-    linear-gradient(160deg, var(--signal) 0%, var(--signal-dark) 100%);
+    radial-gradient(circle at 80% 18%, rgba(61, 214, 255, 0.2), transparent 26%),
+    linear-gradient(160deg, #102033 0%, #070d18 100%);
   text-decoration: none;
 }
 
@@ -668,7 +669,8 @@
 }
 
 .industry-feature:hover {
-  color: #ffffff;
+  color: var(--ink);
+  border-color: var(--signal);
 }
 
 .industry-feature__kicker {
@@ -724,7 +726,7 @@
 }
 
 .timeline-filter__btn.is-active {
-  color: #ffffff;
+  color: var(--on-signal);
   border-color: var(--signal);
   background: var(--signal);
 }
@@ -757,7 +759,7 @@
 }
 
 .timeline__item:hover {
-  background: rgba(12, 143, 104, 0.05);
+  background: rgba(61, 214, 255, 0.06);
 }
 
 .timeline__date {

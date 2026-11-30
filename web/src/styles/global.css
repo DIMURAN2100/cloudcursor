@@ -4,32 +4,32 @@
  * ============================================================ */
 
 :root {
-  /* 浅色主题（白底） */
-  --bg: #ffffff;
-  --bg-2: #f5f7f6;
-  --surface: #eef2f0;
-  --surface-2: #e4eae7;
-  --paper: #f7f8f6;
-  --ink: #0f1f1a;
-  --ink-dark: #0b1814;
-  --muted: #5b6b64;
-  --muted-dark: #6a7870;
-  --line: rgba(15, 31, 26, 0.1);
-  --line-strong: rgba(15, 31, 26, 0.18);
-  --signal: #0c8f68;
-  --signal-dark: #086e50;
-  --signal-dim: rgba(12, 143, 104, 0.08);
-  --warn: #b85c2e;
+  /* 深色科技风：近黑底、青色信号、细网格 */
+  --bg: #060a12;
+  --bg-2: #0a101c;
+  --surface: #101826;
+  --surface-2: #162033;
+  --paper: #0d1524;
+  --ink: #e7eef8;
+  --ink-dark: #f5f8ff;
+  --muted: #a7bdd4;
+  --muted-dark: #a9bad0;
+  --line: rgba(140, 190, 255, 0.14);
+  --line-strong: rgba(140, 190, 255, 0.3);
+  --signal: #3dd6ff;
+  --signal-dark: #7ee7ff;
+  --signal-dim: rgba(61, 214, 255, 0.12);
+  --on-signal: #041018;
+  --warn: #ffb020;
 
-  /* 四大主题 accent（浅色主题下加深，保证白底对比度） */
-  --accent-ai-self: #0c8f68;     /* 深青 — AI 自身安全 */
-  --accent-ai-defense: #2c5fd9;  /* 深蓝 — AI 赋能防御 */
-  --accent-infra: #b85c2e;       /* 深琥珀 — 基础设施/供应链 */
-  --accent-gov: #7c4dcc;         /* 深紫 — 治理合规 */
+  --accent-ai-self: #3dd6ff;
+  --accent-ai-defense: #7aa2ff;
+  --accent-infra: #ffb020;
+  --accent-gov: #c4a6ff;
 
   --font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
   --font-ui: 'Noto Sans SC', 'PingFang SC', sans-serif;
-  --font-editorial: 'Noto Serif SC', 'Songti SC', serif;
+  --font-editorial: 'Noto Sans SC', 'PingFang SC', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --max: 1180px;
   --reading: 760px;
@@ -66,12 +66,16 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
-  opacity: 0.5;
+  background:
+    radial-gradient(circle at 80% -10%, rgba(61, 214, 255, 0.16), transparent 32%),
+    linear-gradient(rgba(61, 214, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 214, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
 }
 
 ::selection {
-  color: #ffffff;
+  color: var(--on-signal);
   background: var(--signal);
 }
 
@@ -108,7 +112,8 @@ img {
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(6, 10, 18, 0.82);
+  box-shadow: 0 1px 0 rgba(61, 214, 255, 0.08);
   backdrop-filter: blur(18px) saturate(140%);
 }
 
@@ -138,16 +143,14 @@ img {
   height: 32px;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--signal);
-  color: var(--signal);
-  font-family: var(--font-display);
+  border: 1px solid var(--signal);
+  border-radius: 4px;
+  color: var(--on-signal);
+  background: var(--signal);
+  box-shadow: 0 0 18px rgba(61, 214, 255, 0.35);
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
-  transform: rotate(45deg);
-}
-
-.brand__mark::first-letter {
-  transform: rotate(-45deg);
 }
 
 .brand__name {
@@ -370,7 +373,7 @@ img {
   padding: 0.7rem 1.15rem;
   border: 1px solid var(--signal);
   border-radius: var(--radius);
-  color: #ffffff;
+  color: var(--on-signal);
   background: var(--signal);
   font-size: 0.88rem;
   font-weight: 600;
@@ -379,7 +382,7 @@ img {
 }
 
 .button:hover {
-  color: #ffffff;
+  color: var(--on-signal);
   background: var(--signal-dark);
   border-color: var(--signal-dark);
   transform: translateY(-2px);
@@ -422,16 +425,16 @@ img {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle at 82% 50%, rgba(12, 143, 104, 0.06), transparent 25%),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgba(12, 143, 104, 0.025) 80px);
+    radial-gradient(circle at 82% 50%, rgba(61, 214, 255, 0.1), transparent 28%),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(61, 214, 255, 0.05) 80px);
 }
 
 .page-hero::after {
-  content: 'FIELD NOTES';
+  content: 'SYSTEM';
   position: absolute;
   right: max(20px, calc((100vw - var(--max)) / 2));
   top: 1.4rem;
-  color: rgba(12, 143, 104, 0.45);
+  color: rgba(61, 214, 255, 0.45);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
