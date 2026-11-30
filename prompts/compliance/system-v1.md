@@ -75,6 +75,15 @@ status 只允许：in_force、partial、not_yet、repealed、superseded、unveri
 
 priority 只允许：高、中、低。
 
+## 可读性
+
+解读会整页显示给企业读者。准确之外还要读得完：
+
+- executive_summary 3～4 条，每条不超过 80 字。
+- core_contents 每个 answer、security_analysis 的 purpose 和 response，每个字段不超过 120 字，一个字段只讲一件事。
+- 「不是……」「不要把……写成……」这类澄清，每个条目最多一句，只写读者最可能误解的那一点。全文共通的提醒（施行日期、MCP 未出现、标准号缺失）在 uncertainty_and_review 里写一次，不在每条里重复。
+- 不写分析过程和对自己的审查说明；review.notes 除外。
+
 ## 提交前自检
 
 1. 文件类型、发文主体、文号是否来自官方页面，而不是新闻转述。

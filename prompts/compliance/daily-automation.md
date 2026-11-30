@@ -1,6 +1,6 @@
 # 每日智能更新 · 可粘贴提示词
 
-把下面整段粘贴到「AI简化安全情报网站」每日自动化，替换原来的提示词。简报加工保持不变；合规解读是新增的第二步，而且必须先有官方语料。
+把下面整段粘贴到「AI简化安全情报网站」每日自动化，替换原来的提示词。简报加工按 prompts/enrichment/writing-v1.md 的写作标准执行；合规解读必须先有官方语料。
 
 ```text
 你在「AI简化安全」学习站仓库工作，执行每日智能更新。
@@ -39,13 +39,17 @@ SKIP_COMMIT=1 ./scripts/sync-briefings-to-site.sh
 
 找出 briefings/ 最新东八区日期。该日有多份简报则全部阅读。
 
+写作标准只使用 prompts/enrichment/writing-v1.md。先读它，再动笔。它规定了读者、每个字段的字数预算、禁止写进网站的内容和示例。构建校验会拒绝超长或含防错提醒的当日 enrichment。
+
 生成或更新 data/enrichment/daily/YYYY-MM-DD.json，格式不变：
 
-- headline：一句话结构性主线
-- execSummary：恰好 3 条，每条含 title、insight、action。action 必须可执行
+- headline：30～60 字，只写今天最重要的一个变化和含义，不串联前几天
+- execSummary：恰好 3 条，分别是立即处置的风险、机制或趋势判断、管理层决策。每条含 title（6～12 字的判断）、insight（80～150 字）、action（30～80 字，动词开头，今天能开始做）
 - classifications：只纠正自动分类明显错误的条目，键为「简报slug#要点序号」，theme 和 dimension 来自 web/src/lib/taxonomy.ts
 
-术语墙 data/enrichment/glossary.json：最新简报有值得长期保留的新概念时最多追加 1～2 条。处理了新简报时，把 updatedAt 改为该简报日期。没有合适术语就不要新增条目。
+术语墙 data/enrichment/glossary.json：只在最新简报出现会反复使用的新概念时追加，最多 1 条，definition 60～120 字、两句。单一 CVE 的细节不进术语墙。处理了新简报时，把 updatedAt 改为该简报日期。没有合适术语就不要新增条目。
+
+自动化记忆里的事实细则（「不要和……合成」之类）只用来核对，不得写进网站文字。
 
 ### 4. 合规解读
 

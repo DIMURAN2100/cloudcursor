@@ -72,6 +72,61 @@ if (fs.existsSync(enrichDir)) {
   }
 }
 
+// 写作标准见 prompts/enrichment/writing-v1.md。历史数据只告警，最新一期超限即失败。
+const WRITING_LIMITS = { headline: 80, title: 16, insight: 200, action: 120, definition: 160 };
+const REMINDER_PATTERN = /不要和|不要把|合成同一|^继\s*\d+\s*月/;
+const latestDate = briefings[0]?.date;
+const latestEnrichFile = latestDate ? path.join(enrichDir, `${latestDate}.json`) : '';
+if (latestEnrichFile && fs.existsSync(latestEnrichFile)) {
+  const label = `${latestDate}.json`;
+  try {
+    const data = JSON.parse(fs.readFileSync(latestEnrichFile, 'utf8'));
+    const checkText = (field: string, text: string | undefined, limit: number) => {
+      if (!text) return;
+      if (text.length > limit) {
+        errors.push(`${label}: ${field} ${text.length} 字，超过 ${limit} 字上限`);
+      }
+      if (REMINDER_PATTERN.test(text)) {
+        errors.push(`${label}: ${field} 含防错提醒或跨日串联，这类内容只写进自动化记忆`);
+      }
+    };
+    checkText('headline', data.headline, WRITING_LIMITS.headline);
+    const items = data.execSummary ?? [];
+    if (items.length !== 3) errors.push(`${label}: execSummary 应恰好 3 条，现有 ${items.length} 条`);
+    items.forEach((item: { title?: string; insight?: string; action?: string }, i: number) => {
+      checkText(`execSummary[${i}].title`, item.title, WRITING_LIMITS.title);
+      checkText(`execSummary[${i}].insight`, item.insight, WRITING_LIMITS.insight);
+      checkText(`execSummary[${i}].action`, item.action, WRITING_LIMITS.action);
+    });
+  } catch {
+    // JSON 解析错误已在上面报告
+  }
+}
+
+const glossaryFile = path.resolve(ROOT, '../data/enrichment/glossary.json');
+if (fs.existsSync(glossaryFile)) {
+  const terms: { term: string; definition: string }[] =
+    JSON.parse(fs.readFileSync(glossaryFile, 'utf8')).terms ?? [];
+  const overlong = terms.filter((t) => t.definition.length > WRITING_LIMITS.definition);
+  // 每日任务只在末尾追加，末尾两条视为新条目，超限即失败。
+  for (const t of terms.slice(-2)) {
+    if (t.definition.length > WRITING_LIMITS.definition) {
+      errors.push(`glossary.json: 新术语「${t.term}」定义 ${t.definition.length} 字，超过 ${WRITING_LIMITS.definition} 字上限`);
+    }
+    if (REMINDER_PATTERN.test(t.definition)) {
+      errors.push(`glossary.json: 新术语「${t.term}」含防错提醒，这类内容只写进自动化记忆`);
+    }
+  }
+  if (overlong.length) {
+    warnings.push(
+      `glossary.json: ${overlong.length} 条术语定义超过 ${WRITING_LIMITS.definition} 字（如「${overlong
+        .slice(-3)
+        .map((t) => t.term)
+        .join('」「')}」）`,
+    );
+  }
+}
+
 const analyses = loadAnalyses();
 for (const doc of analyses) {
   if (doc.review.status !== 'passed') {
