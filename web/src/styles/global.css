@@ -16,13 +16,13 @@
   --muted-dark: #c8bfb2;
   --line: rgba(244, 239, 230, 0.12);
   --line-strong: rgba(244, 239, 230, 0.24);
-  --signal: #8fe3c0;
-  --signal-dark: #c9ffe6;
-  --signal-dim: rgba(143, 227, 192, 0.14);
-  --on-signal: #14241c;
+  --signal: #f0a07a;
+  --signal-dark: #ffd2b8;
+  --signal-dim: rgba(240, 160, 122, 0.16);
+  --on-signal: #2a140e;
   --warn: #e4b15a;
 
-  --accent-ai-self: #8fe3c0;
+  --accent-ai-self: #f0a07a;
   --accent-ai-defense: #a9c4ee;
   --accent-infra: #e4b15a;
   --accent-gov: #d7b6ea;
@@ -66,7 +66,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle at 100% 0%, rgba(143, 227, 192, 0.08), transparent 28%);
+  background: radial-gradient(circle at 100% 0%, rgba(240, 160, 122, 0.08), transparent 28%);
 }
 
 ::selection {
