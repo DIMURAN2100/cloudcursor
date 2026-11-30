@@ -7,23 +7,32 @@
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  min-height: 78vh;
+  min-height: 100vh;
   display: grid;
-  align-items: center;
+  align-items: end;
   isolation: isolate;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 
-.hero__field {
+.hero__photo {
   position: absolute;
   inset: 0;
   z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(90deg, var(--bg) 0%, var(--bg) 46%, transparent 72%),
-    radial-gradient(circle at 82% 42%, rgba(228, 177, 90, 0.16), transparent 24%),
-    radial-gradient(circle at 70% 70%, rgba(240, 160, 122, 0.1), transparent 30%);
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, rgba(20, 18, 22, 0.72) 48%, rgba(20, 18, 22, 0.2) 68%),
+    linear-gradient(to top, var(--bg) 0%, transparent 28%);
 }
 
 .hero__field::before,
@@ -68,8 +77,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.68fr);
   gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
-  padding-block: clamp(3.5rem, 8vh, 5.5rem);
+  align-items: end;
+  padding-block: clamp(6rem, 14vh, 9rem) clamp(2.4rem, 5vh, 3.5rem);
 }
 
 .hero__copy {
@@ -777,7 +786,16 @@
 /* ---------- responsive: sections ---------- */
 @media (max-width: 960px) {
   .hero {
-    min-height: auto;
+    min-height: 100vh;
+  }
+
+  .hero__photo {
+    object-position: 80% center;
+  }
+
+  .hero__shade {
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgba(20, 18, 22, 0.88) 42%, rgba(20, 18, 22, 0.35) 100%);
   }
 
   .hero__content,
