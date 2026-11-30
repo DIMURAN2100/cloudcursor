@@ -36,6 +36,7 @@
 - 采集自动化：[`prompts/compliance/collection-automation.md`](../prompts/compliance/collection-automation.md)
 - 每日智能更新：[`prompts/compliance/daily-automation.md`](../prompts/compliance/daily-automation.md)
 - 合规分析标准：[`prompts/compliance/system-v1.md`](../prompts/compliance/system-v1.md)
+- 网站文字写作标准：[`prompts/enrichment/writing-v1.md`](../prompts/enrichment/writing-v1.md)（首页主线、决策摘要、术语墙、简报要点的读者、字数和禁止项）
 
 采集任务只把官方全文放进 `data/compliance/corpus/`，并继续发布新闻简报到「AI安全新闻」。每日任务同步简报和语料，简报仍生成 `data/enrichment/daily/`，新语料才按系统提示词写入 `data/compliance/analyses/`。解读必须区分明确义务、条件性义务、指导建议和分析推导。构建时会核对引文是否真的出现在语料里。
 

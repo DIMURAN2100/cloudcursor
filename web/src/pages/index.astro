@@ -47,8 +47,8 @@ const tickerItems = latest?.highlights ?? [];
 
 <BaseLayout>
   <section class="hero">
-    <div class="hero__field" aria-hidden="true"></div>
-    <div class="hero__scan" aria-hidden="true"></div>
+    <img class="hero__photo" src={u('hero-observatory.jpg')} alt="" />
+    <div class="hero__shade" aria-hidden="true"></div>
     <div class="container hero__content">
       <div class="hero__copy">
         <p class="hero__kicker"><span></span> Global AI Security Observatory</p>
@@ -110,7 +110,7 @@ const tickerItems = latest?.highlights ?? [];
           <p class="section__eyebrow">01 / TODAY'S BRIEF</p>
           <h2 class="section__title">今日主线</h2>
         </div>
-        <p class="section-head__note">从新闻事件进入知识结构，<br />从风险判断落到可执行动作。</p>
+        <p class="section-head__note">先看判断和影响，<br />原始要点留给完整日报。</p>
       </div>
       {
         latest ? (
@@ -120,9 +120,26 @@ const tickerItems = latest?.highlights ?? [];
               <strong>{headline || latest.lede}</strong>
             </div>
             <div class="today-grid">
-              <div class="today-feed">
+              <div class="today-insight" id="decision">
                 <div class="subsection-head">
-                  <div><span>FOR SECURITY TEAMS</span><h3>安全岗 · 可行动要点</h3></div>
+                  <div><span>WHAT CHANGED</span><h3>判断 · 影响 · 动作</h3></div>
+                </div>
+                <ol class="decision-list decision-list--lead">
+                  {execBullets.map((b, index) => (
+                    <li>
+                      <span class="decision-list__index">{String(index + 1).padStart(2, '0')}</span>
+                      <h4>{b.title}</h4>
+                      <p>{b.text}</p>
+                      {b.action && (
+                        <div class="action-callout"><span>今天可以做</span>{b.action}</div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <aside class="today-feed">
+                <div class="subsection-head">
+                  <div><span>SOURCE SIGNALS</span><h3>原始要点</h3></div>
                   <span>{highlights.length.toString().padStart(2, '0')} SIGNALS</span>
                 </div>
                 <ol class="highlight-list highlight-list--numbered">
@@ -134,6 +151,7 @@ const tickerItems = latest?.highlights ?? [];
                       themeSlug={h.themeSlug}
                       themeHref={u(`themes/${h.themeSlug}/#${h.dimensionSlug}`)}
                       sources={h.sources}
+                      compact
                     />
                   ))}
                 </ol>
@@ -142,24 +160,6 @@ const tickerItems = latest?.highlights ?? [];
                     查看完整日报 <span>→</span>
                   </a>
                 </p>
-              </div>
-              <aside class="decision-panel" id="decision">
-                <div class="subsection-head">
-                  <div><span>FOR LEADERS</span><h3>管理层 · 决策摘要</h3></div>
-                </div>
-                <ol class="decision-list">
-                  {execBullets.map((b, index) => (
-                    <li>
-                      <span class="decision-list__index">{String(index + 1).padStart(2, '0')}</span>
-                      <h4>{b.title}</h4>
-                      <p>{b.text}</p>
-                      {b.action && (
-                        <div class="action-callout"><span>建议动作</span>{b.action}</div>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-                <a class="decision-panel__link" href={u("governance/")}>进入全球治理观察 <span>↗</span></a>
               </aside>
             </div>
           </>

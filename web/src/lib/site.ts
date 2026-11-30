@@ -17,9 +17,7 @@ export const nav = [
   { href: 'governance/', label: '全球治理', group: 'ref' },
   { href: 'landscape/', label: '产业图谱', group: 'ref' },
   { href: 'glossary/', label: '术语墙', group: 'ref' },
-  { href: 'path/', label: '学习路径', group: 'ref' },
   { href: 'search/', label: '搜索', group: 'ref' },
-  { href: 'about/', label: '方法', group: 'ref' },
 ] as const;
 
 export type NavItem = (typeof nav)[number];
