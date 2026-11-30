@@ -23,8 +23,8 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(6,10,18,0.94) 0%, rgba(6,10,18,0.72) 48%, rgba(6,10,18,0.2) 100%),
-    radial-gradient(circle at 74% 46%, rgba(61, 214, 255, 0.16), transparent 32%),
+    linear-gradient(90deg, #060a12 0%, #060a12 42%, rgba(6,10,18,0.35) 68%),
+    radial-gradient(circle at 78% 46%, rgba(61, 214, 255, 0.14), transparent 28%),
     repeating-linear-gradient(90deg, transparent 0 79px, rgba(61, 214, 255, 0.06) 80px),
     repeating-linear-gradient(0deg, transparent 0 79px, rgba(61, 214, 255, 0.05) 80px);
 }
@@ -58,12 +58,7 @@
 }
 
 .hero__scan {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 42%, rgba(61, 214, 255, 0.12), transparent 58%);
-  animation: scan 9s ease-in-out infinite;
+  display: none;
 }
 
 @keyframes scan {
@@ -94,7 +89,6 @@
   font-size: 0.7rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  animation: rise 700ms ease both;
 }
 
 .hero__kicker span {
@@ -106,20 +100,21 @@
 .hero__brand {
   margin: 0;
   max-width: 9ch;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 6.4rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.07em;
-  animation: rise 750ms 80ms ease both;
+  color: #ffffff;
+  font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
 }
 
 .hero__brand em {
   display: block;
-  margin-left: 0.75em;
-  color: var(--signal);
+  margin-left: 0.55em;
+  color: #ffffff;
   font-style: normal;
+  font-weight: 700;
 }
 
 .hero__title {
@@ -128,7 +123,6 @@
   font-family: var(--font-editorial);
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   font-weight: 600;
-  animation: rise 750ms 180ms ease both;
 }
 
 .hero__lede {
@@ -136,7 +130,6 @@
   margin: 0 0 1.8rem;
   color: #d5e2f2;
   font-size: 0.95rem;
-  animation: rise 750ms 260ms ease both;
 }
 
 .cta-row {
