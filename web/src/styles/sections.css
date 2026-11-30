@@ -441,6 +441,20 @@
   font-size: 0.8rem;
 }
 
+.decision-list--lead h4 {
+  font-size: 1.15rem;
+}
+
+.decision-list--lead p {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.decision-list--lead .action-callout {
+  font-size: 0.85rem;
+}
+
 .action-callout {
   margin-top: 0.6rem;
   padding-left: 0.75rem;

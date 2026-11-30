@@ -43,7 +43,7 @@ SKIP_COMMIT=1 ./scripts/sync-briefings-to-site.sh
 
 生成或更新 data/enrichment/daily/YYYY-MM-DD.json，格式不变：
 
-- headline：30～60 字，只写今天最重要的一个变化和含义，不串联前几天
+- headline：30～60 字的今日主线。先写影响或判断，再带一个证据。禁止把两条新闻连成「A 发布了，B 公布了」
 - execSummary：恰好 3 条，分别是立即处置的风险、机制或趋势判断、管理层决策。每条含 title（6～12 字的判断）、insight（80～150 字）、action（30～80 字，动词开头，今天能开始做）
 - classifications：只纠正自动分类明显错误的条目，键为「简报slug#要点序号」，theme 和 dimension 来自 web/src/lib/taxonomy.ts
 

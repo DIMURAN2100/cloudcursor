@@ -13,6 +13,7 @@ type Props = {
   themeHref?: string;
   themeLabel?: string;
   sources?: Source[];
+  compact?: boolean;
 };
 
 const {
@@ -25,6 +26,7 @@ const {
   themeHref,
   themeLabel = '进入维度',
   sources = [],
+  compact = false,
 } = Astro.props;
 ---
 
@@ -42,7 +44,7 @@ const {
     {themeHref && <a href={themeHref}>{themeLabel}</a>}
   </div>
   <h3>{title}</h3>
-  <p>{summary}</p>
+  {!compact && <p>{summary}</p>}
   {
     sources.length > 0 && (
       <p class="source-row">
