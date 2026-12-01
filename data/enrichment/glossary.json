@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "terms": [
     {
       "term": "提示注入",
@@ -1575,6 +1575,13 @@
       "definition": "《分布式数字身份互通互认应用规定》第三十四条鼓励用分布式数字身份为智能体提供身份标识，以支撑智能体之间的互信与互操作。规定自 2027 年 3 月 1 日施行，这一条是鼓励而非义务，适合列为观察项。",
       "theme": "governance",
       "dimension": "regulation"
+    },
+    {
+      "term": "状态化护栏",
+      "en": "Stateful Guardrails",
+      "definition": "Amazon Bedrock Guardrails 的预览能力：用系统提示和会话历史做检查，而不是只看当前一条消息。目的是看见跨轮次或藏在工具结果里的攻击，工具执行前可以阻止、确认或记日志，但公告没有给出检出率。",
+      "theme": "ai-self",
+      "dimension": "prompt-injection"
     }
   ]
 }
