@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "terms": [
     {
       "term": "提示注入",
@@ -1582,6 +1582,13 @@
       "definition": "Amazon Bedrock Guardrails 的预览能力：用系统提示和会话历史做检查，而不是只看当前一条消息。目的是看见跨轮次或藏在工具结果里的攻击，工具执行前可以阻止、确认或记日志，但公告没有给出检出率。",
       "theme": "ai-self",
       "dimension": "prompt-injection"
+    },
+    {
+      "term": "凭证目的地未执行",
+      "en": "Unenforced Credential Destination",
+      "definition": "系统记下了允许注入凭证的目的地，却在第三方组件替换代理时不按这份记录执行。保存的密钥就可能被改送到另一台主机，批准记录不能代替注入发生时的校验（CVE-2026-136998）。",
+      "theme": "infra-cve",
+      "dimension": "ai-runtime"
     }
   ]
 }
