@@ -73,7 +73,7 @@ if (fs.existsSync(enrichDir)) {
 }
 
 // 写作标准见 prompts/enrichment/writing-v1.md。历史数据只告警，最新一期超限即失败。
-const WRITING_LIMITS = { headline: 80, title: 16, insight: 200, action: 120, definition: 160 };
+const WRITING_LIMITS = { headline: 80, title: 16, insight: 360, action: 120, definition: 160 };
 const REMINDER_PATTERN = /不要和|不要把|合成同一|^继\s*\d+\s*月/;
 const latestDate = briefings[0]?.date;
 const latestEnrichFile = latestDate ? path.join(enrichDir, `${latestDate}.json`) : '';

@@ -396,8 +396,15 @@
   align-items: start;
 }
 
+.today-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
 .today-brief {
-  max-width: 40rem;
+  max-width: none;
 }
 
 .today-brief__date {
@@ -415,31 +422,77 @@
   line-height: 1.45;
 }
 
-.today-brief__stories section {
-  padding: 1.35rem 0 0.2rem;
+.today-brief__stories p {
+  margin: 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+.today-brief__stories p:first-child {
+  margin-top: 0.4rem;
+}
+
+.today-points h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+}
+
+.today-points ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.today-points li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  padding: 0.95rem 0;
   border-top: 1px solid var(--line);
 }
 
-.today-brief__stories section:first-child {
-  margin-top: 1.6rem;
+.today-points li > span {
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
 }
 
-.today-brief__stories h4 {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-editorial);
-  font-size: 1.12rem;
+.today-points h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 1.45;
 }
 
-.today-brief__stories p {
+.today-points h4 a {
+  text-decoration: none;
+}
+
+.today-points h4 a:hover {
+  color: var(--signal);
+}
+
+.today-points li p {
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.85;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
 }
 
-.today-brief__action {
-  margin-top: 0.75rem !important;
-  color: var(--signal-dark);
+.today-points li div > a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--signal);
+  font-size: 0.78rem;
+}
+
+.today-points .text-link {
+  display: inline-flex;
+  margin-top: 0.8rem;
 }
 
 .today-sources {
@@ -885,6 +938,7 @@
 
   .hero__content,
   .today-grid,
+  .today-layout,
   .map-layout,
   .landscape-grid {
     grid-template-columns: 1fr;

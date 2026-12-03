@@ -33,7 +33,14 @@ const execBullets =
     action: '',
     type: h.type,
   }));
-const headline = enrichment?.headline;
+function pointBlurb(summary: string) {
+  const end = summary.indexOf('。');
+  let line = end > 0 ? summary.slice(0, end + 1) : summary;
+  if (line.length <= 72) return line;
+  const slice = summary.slice(0, 72);
+  const breakAt = Math.max(slice.lastIndexOf('，'), slice.lastIndexOf('；'), slice.lastIndexOf('、'));
+  return `${(breakAt > 24 ? slice.slice(0, breakAt) : slice.trimEnd())}…`;
+}
 
 const topRegions = regions
   .map((r) => ({ region: r, count: countMatches(r.match) }))
@@ -69,7 +76,7 @@ const tickerItems = latest?.highlights ?? [];
         <div class="hero-signal__focus">
           <span class="hero-signal__label">LATEST SIGNAL</span>
           <strong>{latest?.highlights[0]?.title || '等待最新简报'}</strong>
-          <p>{headline || latest?.lede || '全球 AI 安全情报持续汇入。'}</p>
+          <p>{latest ? pointBlurb(latest.highlights[0]?.summary || '') : '全球 AI 安全情报持续汇入。'}</p>
         </div>
         <div class="hero-signal__stats">
           <div><strong>{all.length}</strong><span>期简报</span></div>
@@ -109,41 +116,41 @@ const tickerItems = latest?.highlights ?? [];
           <p class="section__eyebrow">01 / TODAY'S BRIEF</p>
           <h2 class="section__title">今日主线</h2>
         </div>
-        <p class="section-head__note">读完这三段，就可以转述。<br />原始要点收在文末。</p>
       </div>
       {
         latest ? (
-          <article class="today-brief" id="decision">
-            <p class="today-brief__date"><time>{latest.date}</time></p>
-            <h3 class="today-brief__headline">{headline || latest.lede}</h3>
-            <div class="today-brief__stories">
-              {execBullets.map((b) => (
-                <section>
-                  <h4>{b.title}</h4>
+          <div class="today-layout" id="decision">
+            <article class="today-brief">
+              <p class="today-brief__date"><time>{latest.date}</time></p>
+              <div class="today-brief__stories">
+                {execBullets.map((b) => (
                   <p>{b.text}</p>
-                  {b.action && <p class="today-brief__action">{b.action}</p>}
-                </section>
-              ))}
-            </div>
-            <footer class="today-sources">
-              <p>本日材料</p>
+                ))}
+              </div>
+            </article>
+            <aside class="today-points" aria-label="今日要点">
+              <h3>今日要点</h3>
               <ol>
-                {highlights.map((h) => (
+                {highlights.map((h, index) => (
                   <li>
-                    <a href={u(`briefings/${latest.slug}/`)}>{h.title}</a>
-                    {h.sources[0] && (
-                      <a href={h.sources[0].href} target="_blank" rel="noopener noreferrer">
-                        {h.sources[0].label}
-                      </a>
-                    )}
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h4><a href={u(`briefings/${latest.slug}/`)}>{h.title}</a></h4>
+                      <p>{pointBlurb(h.summary)}</p>
+                      {h.sources[0] && (
+                        <a href={h.sources[0].href} target="_blank" rel="noopener noreferrer">
+                          {h.sources[0].label}
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>
               <a class="text-link" href={u(`briefings/${latest.slug}/`)}>
                 阅读完整日报 <span>→</span>
               </a>
-            </footer>
-          </article>
+            </aside>
+          </div>
         ) : (
           <p class="section__desc">暂无简报。请先同步 `briefings/` 日报。</p>
         )
