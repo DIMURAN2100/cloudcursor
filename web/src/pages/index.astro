@@ -69,6 +69,26 @@ const tickerItems = latest?.highlights ?? [];
         </div>
       </div>
     </div>
+    <aside class="hero-signal" aria-label="站点内容概览">
+      <div class="hero-signal__head">
+        <span>INTELLIGENCE STATUS</span>
+        <span class="status-dot">持续更新</span>
+      </div>
+      <div class="hero-signal__focus">
+        <span class="hero-signal__label">LATEST SIGNAL</span>
+        <strong>{latest?.highlights[0]?.title || '等待最新简报'}</strong>
+        <p>{latest ? pointBlurb(latest.highlights[0]?.summary || '') : '全球 AI 安全情报持续汇入。'}</p>
+      </div>
+      <div class="hero-signal__stats">
+        <div><strong>{all.length}</strong><span>期简报</span></div>
+        <div><strong>{totalHighlights}</strong><span>条情报</span></div>
+        <div><strong>{themes.length}</strong><span>大主题</span></div>
+      </div>
+      <div class="hero-signal__foot">
+        <span>LAST UPDATE</span>
+        <time>{latest?.date || '—'}</time>
+      </div>
+    </aside>
     <a class="hero__scroll" href="#today" aria-label="向下查看今日主线">
       <span></span>向下阅读
     </a>
@@ -135,26 +155,6 @@ const tickerItems = latest?.highlights ?? [];
           <p class="section__desc">暂无简报。请先同步 `briefings/` 日报。</p>
         )
       }
-      <aside class="hero-signal" aria-label="站点内容概览">
-        <div class="hero-signal__head">
-          <span>INTELLIGENCE STATUS</span>
-          <span class="status-dot">持续更新</span>
-        </div>
-        <div class="hero-signal__focus">
-          <span class="hero-signal__label">LATEST SIGNAL</span>
-          <strong>{latest?.highlights[0]?.title || '等待最新简报'}</strong>
-          <p>{latest ? pointBlurb(latest.highlights[0]?.summary || '') : '全球 AI 安全情报持续汇入。'}</p>
-        </div>
-        <div class="hero-signal__stats">
-          <div><strong>{all.length}</strong><span>期简报</span></div>
-          <div><strong>{totalHighlights}</strong><span>条情报</span></div>
-          <div><strong>{themes.length}</strong><span>大主题</span></div>
-        </div>
-        <div class="hero-signal__foot">
-          <span>LAST UPDATE</span>
-          <time>{latest?.date || '—'}</time>
-        </div>
-      </aside>
     </div>
   </section>
 

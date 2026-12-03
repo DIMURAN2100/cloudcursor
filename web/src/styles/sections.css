@@ -175,29 +175,42 @@
 
 /* ---------- hero signal card ---------- */
 .hero-signal {
+  position: absolute;
+  z-index: 2;
+  left: max(20px, calc((100% - var(--max)) / 2));
+  bottom: calc(3.25rem + var(--header-h));
+  width: min(36rem, calc(47vw - max(20px, (100% - var(--max)) / 2)));
   display: grid;
-  grid-template-columns: auto minmax(0, 1.6fr) auto auto;
-  align-items: stretch;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head foot"
+    "focus focus"
+    "stats stats";
   border: 1px solid var(--line-strong);
-  background: var(--bg-2);
-  box-shadow: none;
-}
-
-.hero-signal__head,
-.hero-signal__focus {
-  border-right: 1px solid var(--line);
+  background: rgba(10, 18, 32, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(240, 160, 122, 0.08);
 }
 
 .hero-signal__head,
 .hero-signal__foot {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.35rem;
-  min-width: 9.5rem;
-  padding: 0.9rem 1rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
   color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-signal__head {
+  grid-area: head;
+}
+
+.hero-signal__foot {
+  grid-area: foot;
+  border-left: 1px solid var(--line);
 }
 
 .status-dot {
@@ -217,7 +230,8 @@
 }
 
 .hero-signal__focus {
-  padding: 1.2rem 1rem 1.4rem;
+  grid-area: focus;
+  padding: 0.7rem 0.9rem 0.75rem;
 }
 
 .hero-signal__label {
@@ -226,26 +240,31 @@
 
 .hero-signal__focus strong {
   display: block;
-  margin: 0.6rem 0;
+  margin: 0.25rem 0 0.3rem;
   font-family: var(--font-editorial);
-  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
-  line-height: 1.4;
+  font-size: 1.05rem;
+  line-height: 1.35;
 }
 
 .hero-signal__focus p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hero-signal__stats {
+  grid-area: stats;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-right: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .hero-signal__stats div {
-  padding: 0.85rem 1rem;
+  padding: 0.55rem 0.9rem 0.65rem;
 }
 
 .hero-signal__stats div + div {
@@ -268,10 +287,6 @@
   margin-top: 0.2rem;
   color: var(--muted);
   font-size: 0.7rem;
-}
-
-.hero-signal__foot {
-  border: 0;
 }
 
 .hero-signal__foot time {
@@ -970,22 +985,24 @@
   }
 
   .hero-signal {
+    position: static;
+    width: auto;
+    margin-top: 1.5rem;
     grid-template-columns: 1fr;
-    max-width: none;
+    grid-template-areas:
+      "head"
+      "focus"
+      "stats"
+      "foot";
   }
 
-  .hero-signal__head,
-  .hero-signal__focus,
-  .hero-signal__stats {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hero-signal__head,
   .hero-signal__foot {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    border-left: 0;
+    border-bottom: 0;
+  }
+
+  .hero-signal__focus p {
+    white-space: normal;
   }
 
   .decision-panel {
