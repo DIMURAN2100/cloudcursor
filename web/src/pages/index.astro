@@ -1,7 +1,6 @@
 ---
 import { u } from '../lib/urls';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HighlightItem from '../components/HighlightItem.astro';
 import ThreatSurfaceDiagram from '../components/ThreatSurfaceDiagram.astro';
 import { brand } from '../lib/site';
 import { regions, themes } from '../lib/taxonomy';
@@ -110,59 +109,41 @@ const tickerItems = latest?.highlights ?? [];
           <p class="section__eyebrow">01 / TODAY'S BRIEF</p>
           <h2 class="section__title">今日主线</h2>
         </div>
-        <p class="section-head__note">先看判断和影响，<br />原始要点留给完整日报。</p>
+        <p class="section-head__note">读完这三段，就可以转述。<br />原始要点收在文末。</p>
       </div>
       {
         latest ? (
-          <>
-            <div class="today-lead">
-              <time>{latest.date}</time>
-              <strong>{headline || latest.lede}</strong>
+          <article class="today-brief" id="decision">
+            <p class="today-brief__date"><time>{latest.date}</time></p>
+            <h3 class="today-brief__headline">{headline || latest.lede}</h3>
+            <div class="today-brief__stories">
+              {execBullets.map((b) => (
+                <section>
+                  <h4>{b.title}</h4>
+                  <p>{b.text}</p>
+                  {b.action && <p class="today-brief__action">{b.action}</p>}
+                </section>
+              ))}
             </div>
-            <div class="today-grid">
-              <div class="today-insight" id="decision">
-                <div class="subsection-head">
-                  <div><span>WHAT CHANGED</span><h3>判断 · 影响 · 动作</h3></div>
-                </div>
-                <ol class="decision-list decision-list--lead">
-                  {execBullets.map((b, index) => (
-                    <li>
-                      <span class="decision-list__index">{String(index + 1).padStart(2, '0')}</span>
-                      <h4>{b.title}</h4>
-                      <p>{b.text}</p>
-                      {b.action && (
-                        <div class="action-callout"><span>今天可以做</span>{b.action}</div>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <aside class="today-feed">
-                <div class="subsection-head">
-                  <div><span>SOURCE SIGNALS</span><h3>原始要点</h3></div>
-                  <span>{highlights.length.toString().padStart(2, '0')} SIGNALS</span>
-                </div>
-                <ol class="highlight-list highlight-list--numbered">
-                  {highlights.map((h) => (
-                    <HighlightItem
-                      title={h.title}
-                      summary={h.summary}
-                      type={h.type}
-                      themeSlug={h.themeSlug}
-                      themeHref={u(`themes/${h.themeSlug}/#${h.dimensionSlug}`)}
-                      sources={h.sources}
-                      compact
-                    />
-                  ))}
-                </ol>
-                <p class="section-action">
-                  <a class="text-link" href={u(`briefings/${latest.slug}/`)}>
-                    查看完整日报 <span>→</span>
-                  </a>
-                </p>
-              </aside>
-            </div>
-          </>
+            <footer class="today-sources">
+              <p>本日材料</p>
+              <ol>
+                {highlights.map((h) => (
+                  <li>
+                    <a href={u(`briefings/${latest.slug}/`)}>{h.title}</a>
+                    {h.sources[0] && (
+                      <a href={h.sources[0].href} target="_blank" rel="noopener noreferrer">
+                        {h.sources[0].label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <a class="text-link" href={u(`briefings/${latest.slug}/`)}>
+                阅读完整日报 <span>→</span>
+              </a>
+            </footer>
+          </article>
         ) : (
           <p class="section__desc">暂无简报。请先同步 `briefings/` 日报。</p>
         )
