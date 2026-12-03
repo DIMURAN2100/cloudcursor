@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "terms": [
     {
       "term": "提示注入",
@@ -1587,6 +1587,13 @@
       "term": "凭证目的地未执行",
       "en": "Unenforced Credential Destination",
       "definition": "系统记下了允许注入凭证的目的地，却在第三方组件替换代理时不按这份记录执行。保存的密钥就可能被改送到另一台主机，批准记录不能代替注入发生时的校验（CVE-2026-136998）。",
+      "theme": "infra-cve",
+      "dimension": "ai-runtime"
+    },
+    {
+      "term": "被检包替换检查器",
+      "en": "Checked Package Supplies Checker",
+      "definition": "安全检查若从待查的包里加载程序，检查器就交给了提供该包的人。对方能以运行检查服务的用户身份执行代码，因此正在做检查本身并不是隔离（CVE-2026-142134）。",
       "theme": "infra-cve",
       "dimension": "ai-runtime"
     }
