@@ -75,7 +75,7 @@
 .hero__content {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.68fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 5rem);
   align-items: end;
   min-height: 100%;
@@ -175,22 +175,29 @@
 
 /* ---------- hero signal card ---------- */
 .hero-signal {
-  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.6fr) auto auto;
+  align-items: stretch;
+  margin-top: clamp(2rem, 4vw, 3rem);
   border: 1px solid var(--line-strong);
-  background: rgba(10, 18, 32, 0.78);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px rgba(240, 160, 122, 0.08), 0 18px 50px rgba(0, 0, 0, 0.35);
-  animation: rise 800ms 240ms ease both;
+  background: var(--bg-2);
+  box-shadow: none;
+}
+
+.hero-signal__head,
+.hero-signal__focus {
+  border-right: 1px solid var(--line);
 }
 
 .hero-signal__head,
 .hero-signal__foot {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 9.5rem;
+  padding: 0.9rem 1rem;
   color: var(--muted);
-  border-bottom: 1px solid var(--line);
 }
 
 .status-dot {
@@ -234,7 +241,7 @@
 .hero-signal__stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
 .hero-signal__stats div {
@@ -963,7 +970,22 @@
   }
 
   .hero-signal {
-    max-width: 560px;
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .hero-signal__head,
+  .hero-signal__focus,
+  .hero-signal__stats {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-signal__head,
+  .hero-signal__foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .decision-panel {
