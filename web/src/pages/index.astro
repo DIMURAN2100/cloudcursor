@@ -16,7 +16,7 @@ import { loadDailyEnrichment } from '../lib/enrichment';
 const all = loadBriefings();
 const latest = getLatestBriefing(all);
 const recent = briefingsInLastDays(14, all);
-const highlights = latest?.highlights.slice(0, 5) ?? [];
+const highlights = latest?.highlights ?? [];
 const totalHighlights = all.reduce((sum, briefing) => sum + briefing.highlights.length, 0);
 
 const enrichment = latest ? loadDailyEnrichment(latest.date) : null;

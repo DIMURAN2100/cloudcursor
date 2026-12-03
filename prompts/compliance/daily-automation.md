@@ -43,8 +43,8 @@ SKIP_COMMIT=1 ./scripts/sync-briefings-to-site.sh
 
 生成或更新 data/enrichment/daily/YYYY-MM-DD.json，格式不变：
 
-- headline：30～60 字的今日主线。先写影响或判断，再带一个证据。禁止把两条新闻连成「A 发布了，B 公布了」
-- execSummary：恰好 3 条，分别是立即处置的风险、机制或趋势判断、管理层决策。每条含 title（6～12 字的判断）、insight（80～150 字）、action（30～80 字，动词开头，今天能开始做）
+- headline：首页不展示，可以不写
+- execSummary：按当天要点归并成 1～5 段，不凑满 3 段。首页只显示每段的 insight（120～280 字的一段说明）。首行空两格由页面样式处理，正文不要加空格。title 和 action 可以省略
 - classifications：只纠正自动分类明显错误的条目，键为「简报slug#要点序号」，theme 和 dimension 来自 web/src/lib/taxonomy.ts
 
 术语墙 data/enrichment/glossary.json：只在最新简报出现会反复使用的新概念时追加，最多 1 条，definition 60～120 字、两句。单一 CVE 的细节不进术语墙。处理了新简报时，把 updatedAt 改为该简报日期。没有合适术语就不要新增条目。

@@ -92,7 +92,9 @@ if (latestEnrichFile && fs.existsSync(latestEnrichFile)) {
     };
     checkText('headline', data.headline, WRITING_LIMITS.headline);
     const items = data.execSummary ?? [];
-    if (items.length !== 3) errors.push(`${label}: execSummary 应恰好 3 条，现有 ${items.length} 条`);
+    if (items.length < 1 || items.length > 5) {
+      errors.push(`${label}: execSummary 按内容写 1～5 段，现有 ${items.length} 段`);
+    }
     items.forEach((item: { title?: string; insight?: string; action?: string }, i: number) => {
       checkText(`execSummary[${i}].title`, item.title, WRITING_LIMITS.title);
       checkText(`execSummary[${i}].insight`, item.insight, WRITING_LIMITS.insight);

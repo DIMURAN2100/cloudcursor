@@ -428,6 +428,7 @@
   border-top: 1px solid var(--line);
   font-size: 1.02rem;
   line-height: 1.9;
+  text-indent: 2em;
 }
 
 .today-brief__stories p:first-child {
