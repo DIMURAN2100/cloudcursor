@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "terms": [
     {
       "term": "提示注入",
@@ -1596,6 +1596,13 @@
       "definition": "安全检查若从待查的包里加载程序，检查器就交给了提供该包的人。对方能以运行检查服务的用户身份执行代码，因此正在做检查本身并不是隔离（CVE-2026-142134）。",
       "theme": "infra-cve",
       "dimension": "ai-runtime"
+    },
+    {
+      "term": "工作流副本滞留",
+      "en": "Vendored Workflow Snapshot",
+      "definition": "复制进仓库的自动化工作流停在复制当时的内容，不会跟着上游后续版本一起更换。产品已经修复之后，仍保存旧副本的仓库还要单独换文件（CVE-2026-85259）。",
+      "theme": "infra-cve",
+      "dimension": "dev-supply"
     }
   ]
 }
