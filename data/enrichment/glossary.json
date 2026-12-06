@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "terms": [
     {
       "term": "提示注入",
@@ -1610,6 +1610,13 @@
       "definition": "工作负载身份是 AWS 预览中给每个工作负载单独建立的 IAM 身份，每个人工智能体也可以领取。短时凭证要在 STS 核验该工作负载的事实之后才签发，用来避免一组智能体共用一把长期密钥。",
       "theme": "ai-self",
       "dimension": "agent-security"
+    },
+    {
+      "term": "混合后量子密钥交换",
+      "en": "Hybrid Post-Quantum Key Exchange",
+      "definition": "混合后量子密钥交换是 Firefox 继续优先的握手方式，页面点名组合为 X25519MLKEM768。混合不可用时，页面把 P-384 排在 X25519 和 P-256 之前；服务器尚未部署后量子算法时，连接得不到页面所称的后量子保护。",
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
     }
   ]
 }
