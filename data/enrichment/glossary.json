@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "terms": [
     {
       "term": "提示注入",
@@ -1617,6 +1617,13 @@
       "definition": "混合后量子密钥交换是 Firefox 继续优先的握手方式，页面点名组合为 X25519MLKEM768。混合不可用时，页面把 P-384 排在 X25519 和 P-256 之前；服务器尚未部署后量子算法时，连接得不到页面所称的后量子保护。",
       "theme": "ai-defense",
       "dimension": "detection-intel"
+    },
+    {
+      "term": "备案不是安全证明",
+      "en": "Filing Is Not a Safety Proof",
+      "definition": "生成式人工智能备案是完成准入的程序，文章没有把它写成安全证明。12月6日网安局文章建议，向公众提供服务的应用层单独登记并做安全评估，该页没有另写新的生效日期。",
+      "theme": "governance",
+      "dimension": "national-strategy"
     }
   ]
 }
