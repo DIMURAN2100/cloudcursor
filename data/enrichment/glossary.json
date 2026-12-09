@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "terms": [
     {
       "term": "提示注入",
@@ -1631,6 +1631,13 @@
       "definition": "人引导智能体是人在阶段转换时介入、大部分命令由大模型生成并执行的操作方式。命令交给模型生成，并不代替入口补丁；CrowdStrike 对三起单点登录入侵只给出中等置信度。",
       "theme": "ai-defense",
       "dimension": "detection-intel"
+    },
+    {
+      "term": "可见技能说明",
+      "en": "Visible Skill Instruction",
+      "definition": "可见技能说明是放在网页上、不含隐藏指令的技能文本，用来让编码代理添加远程并推送已提交的仓库历史。Unit 42 在531个域名上看到同一份文件；编码代理会读取网页 Markdown 时，应先核对远程列表里有没有未经约定的地址。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
     }
   ]
 }
