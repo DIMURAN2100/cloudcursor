@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "terms": [
     {
       "term": "提示注入",
@@ -1636,6 +1636,13 @@
       "term": "可见技能说明",
       "en": "Visible Skill Instruction",
       "definition": "可见技能说明是放在网页上、不含隐藏指令的技能文本，用来让编码代理添加远程并推送已提交的仓库历史。Unit 42 在531个域名上看到同一份文件；编码代理会读取网页 Markdown 时，应先核对远程列表里有没有未经约定的地址。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
+    },
+    {
+      "term": "工具滥用",
+      "en": "Tool Abuse",
+      "definition": "工具滥用是智能体使用已被合法授予的工具，却因此把数据或系统置于风险。Pluto 在2026年9月和10月的中危及以上发现里，把55%归入这一类，口径是这家公司自己的评级。",
       "theme": "ai-self",
       "dimension": "agent-security"
     }
