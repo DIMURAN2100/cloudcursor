@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "terms": [
     {
       "term": "提示注入",
@@ -1643,6 +1643,13 @@
       "term": "工具滥用",
       "en": "Tool Abuse",
       "definition": "工具滥用是智能体使用已被合法授予的工具，却因此把数据或系统置于风险。Pluto 在2026年9月和10月的中危及以上发现里，把55%归入这一类，口径是这家公司自己的评级。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
+    },
+    {
+      "term": "正版代理征用",
+      "en": "Genuine Agent Co-option",
+      "definition": "正版代理征用是攻击者安装官方编码代理并打开自动批准，再把攻击者编写的提示交给它执行。微软12月8日的活动因此收集系统信息和浏览器 cookie，只核对安装包是否官方会漏掉自动批准和外来提示。",
       "theme": "ai-self",
       "dimension": "agent-security"
     }
