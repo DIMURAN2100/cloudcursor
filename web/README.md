@@ -20,7 +20,7 @@ npm run preview
 ## 结构
 
 - `src/lib/briefings.ts` — 解析日报要点与主题归类
-- `src/pages/` — 首页、简报台、主题学堂、学习路径、架构图、方法
+- `src/pages/` — 首页、简报台、主题学堂、全球治理、产业图谱、术语墙、架构图、方法
 - `src/components/*Diagram.astro` — 三张架构图
 
 发布渠道未锁定；当前以本地/预览验收。
