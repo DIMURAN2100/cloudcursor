@@ -1,14 +1,623 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { u } from '../../lib/urls';
-import markup from '../../governance/observatory-body.html?raw';
-import '../../styles/governance-observatory.css';
+import '../../styles/governance.css';
+import {
+  globalDocs,
+  chinaDocs,
+  spotlight,
+  industryData,
+  globalRegions,
+  globalTypes,
+  chinaTypes,
+  chinaTopics,
+  chinaIndustries,
+  relatedForIndustry,
+  searchBlobGlobal,
+  searchBlobChina,
+} from '../../lib/governance';
+
+const regionCards = [
+  { id: 'cn', code: 'CN', name: '中国', small: '法律法规 · 部门政策 · 国家标准', en: 'CHINA' },
+  { id: 'eu', code: 'EU', name: '欧盟', small: 'AI Act · 风险分级 · GPAI义务', en: 'EUROPEAN UNION' },
+  { id: 'us', code: 'US', name: '美国', small: 'NIST框架 · 联邦政策 · 州级监管', en: 'UNITED STATES' },
+  { id: 'uk', code: 'UK', name: '英国', small: '原则导向 · 监管机构协同', en: 'UNITED KINGDOM' },
+  { id: 'jp', code: 'JP', name: '日本', small: 'AI促进政策 · 业务指南', en: 'JAPAN' },
+  { id: 'kr', code: 'KR', name: '韩国', small: 'AI基本法 · 高影响AI治理', en: 'REPUBLIC OF KOREA' },
+  { id: 'sg', code: 'SG', name: '新加坡', small: '可信AI · 智能体治理框架', en: 'SINGAPORE' },
+  { id: 'asean', code: 'ASEAN', name: '东盟', small: '区域指南 · 生成式AI治理', en: 'ASSOCIATION OF SOUTHEAST ASIAN NATIONS' },
+];
+
+const chinaTypeCards = [
+  { no: '01 · FOUNDATION', title: '基础法律法规', desc: '网络运行、数据处理、个人信息、关键信息基础设施及网络数据管理。', examples: '网络安全法、数据安全法、个人信息保护法、网络数据安全管理条例' },
+  { no: '02 · AI RULES', title: 'AI专项监管规定', desc: '针对算法推荐、深度合成、生成式AI、生成内容标识及拟人化互动服务。', examples: '算法推荐规定、深度合成规定、生成式AI暂行办法' },
+  { no: '03 · NATIONAL POLICY', title: '国家政策与专项通知', desc: '国家层面的人工智能发展、应用推广、安全治理和产业部署。', examples: '“人工智能+”行动、智能体实施意见' },
+  { no: '04 · INDUSTRY ISSUANCES', title: '行业主管部门发文', desc: '面向金融、医疗、教育、制造等行业的专项指导意见和实施文件。', examples: '金融AI安全指导意见、人工智能+医疗卫生' },
+  { no: '05 · STANDARDS', title: '国家及行业标准', desc: '提供技术要求、评估方法、数据处理、平台建设和安全验证依据。', examples: 'GB、GB/T、GB/Z、行业标准' },
+  { no: '06 · GUIDANCE', title: '指引、指南与白皮书', desc: '帮助机构理解风险、开展实践、建立控制措施和规划能力建设。', examples: 'TC260实践指南、行业指引、治理框架、白皮书' },
+];
+
+const domains = [
+  { icon: '⚖', title: 'AI治理与责任', desc: '机构责任、AI资产、应用准入、风险分级、伦理审查及供应商责任。', files: '生成式AI暂行办法、AI安全治理框架、科技伦理相关文件。', focus: '治理制度、责任分工、应用清单、风险评估与退出机制。' },
+  { icon: '▤', title: '数据与个人信息安全', desc: '训练数据、知识库、提示词、交互日志、业务数据及个人信息处理。', files: '数据安全法、个人信息保护法、网络数据安全管理条例、训练数据安全标准。', focus: '数据分类分级、来源授权、敏感信息保护、访问控制和留存处置。' },
+  { icon: '◉', title: '模型与算法安全', desc: '模型来源、训练过程、算法机制、鲁棒性、对抗攻击、模型供应链和风险评估。', files: '算法推荐规定、生成式AI暂行办法、机器学习算法安全评估规范。', focus: '模型准入、版本管理、安全测试、风险评估和持续监测。' },
+  { icon: '◇', title: '智能体与工具调用安全', desc: '智能体身份、权限、MCP、外部工具、记忆、业务执行和多智能体协作。', files: '智能体相关政策、互联标准、部署使用安全指引及通用AI安全文件。', focus: '身份认证、最小权限、高风险操作审批、执行隔离、行为审计与紧急停止。' },
+  { icon: '▣', title: '内容与交互安全', desc: '输入输出治理、违法不良信息、深度合成、生成内容标识、用户权益和未成年人保护。', files: '深度合成规定、生成式AI暂行办法、生成合成内容标识办法及配套标准。', focus: '输入输出检测、内容审核、生成标识、投诉处置与人工干预。' },
+  { icon: '▥', title: 'AI基础设施与安全运营', desc: '算力平台、云平台、容器、网络边界、供应链、日志监测和应急响应。', files: '网络安全法、等保相关要求、AI计算平台安全标准及安全应急指南。', focus: '基础设施防护、漏洞管理、身份权限、日志审计、备份恢复和应急处置。' },
+];
+
+const constructionRows = [
+  ['治理与组织', 'AI应用资产盘点、责任分工、制度规范、风险分级、供应商管理、伦理审查及准入退出。', 'AI应用台账、责任矩阵、管理制度、风险评估记录、供应商评估表。', '所有机构'],
+  ['数据安全', '数据来源和授权核验、分类分级、个人信息保护、敏感数据防护、知识库权限和数据生命周期管理。', '数据清单、数据流图、授权记录、影响评估、访问控制策略。', '所有机构；教卫、金融、政务重点关注'],
+  ['模型与算法', '模型选型和准入、训练及微调安全、算法风险评估、模型安全测试、版本和供应链管理。', '模型档案、测试报告、评估记录、版本变更和整改记录。', '模型开发者、服务提供者及重要使用机构'],
+  ['应用与智能体', '身份认证、最小权限、工具/API/MCP接入、敏感操作审批、提示词注入防护、执行隔离和人工干预。', '应用清单、权限矩阵、工具清单、审批记录、运行审计日志。', '使用智能体、业务流程自动化和外部工具调用的机构'],
+  ['内容与用户权益', '输入输出安全、内容审核、生成内容标识、用户告知、投诉反馈及未成年人保护。', '内容策略、标识方案、审核记录、用户告知和投诉处置台账。', '公众服务、内容生产传播及面向特定人群的服务机构'],
+  ['基础设施', '云与算力平台、网络边界、容器、账号权限、供应链、备份恢复和业务连续性。', '系统拓扑、资产清单、加固基线、漏洞整改和恢复演练记录。', 'AI平台建设者、云/算力服务方及关键业务单位'],
+  ['安全运营', '持续监测、日志审计、漏洞治理、事件响应、定期复评、应急演练和整改闭环。', '监测告警、审计日志、事件报告、应急预案、整改闭环台账。', '所有机构；重要系统运营单位重点关注'],
+];
+
+const industries = industryData.industries;
+const primaryIndustries = industryData.primary;
+const otherIndustries = industries.map((i) => i.name).filter((n) => !primaryIndustries.includes(n));
+const industryPanels = industries.map((ind) => ({ ...ind, related: relatedForIndustry(ind.name) }));
 ---
 
 <BaseLayout
   title="全球治理"
   description="全球人工智能法律法规、监管政策、国际标准与 AI 安全治理实践。涵盖中国文件目录、主要国家和地区及国际组织。"
 >
-  <div class="gov-observatory" set:html={markup} />
-  <script is:inline src={u('governance-observatory.js')}></script>
+  <section class="page-hero" id="home">
+    <div class="container">
+      <p class="section__eyebrow">GLOBAL AI GOVERNANCE · SECURITY · POLICY INTELLIGENCE</p>
+      <h1>全球治理</h1>
+      <p>
+        连接中国政策法规、全球主要国家和地区监管体系、国际组织与标准实践。围绕 AI
+        治理、模型与数据安全、智能体、内容安全及行业合规，提供可追溯的政策知识与机构建设参考。
+      </p>
+      <div class="gov-hero-stats">
+        <div><strong>{globalDocs.length}</strong><span>全球文件</span></div>
+        <div><strong>{chinaDocs.length}</strong><span>中国文件</span></div>
+        <div><strong>{industries.length}</strong><span>行业视角</span></div>
+        <div><strong>{domains.length}</strong><span>安全领域</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="gov-subnav" aria-label="全球治理页内导航">
+    <div class="container gov-subnav__inner">
+      <a href="#global">全球治理观察</a>
+      <a href="#framework">中国治理体系</a>
+      <a href="#documents">文件目录</a>
+      <a href="#domains">安全领域</a>
+      <a href="#industries">行业视角</a>
+      <a href="#construction">建设框架</a>
+      <a href="#notes">使用说明</a>
+    </div>
+  </nav>
+
+  <section class="section" id="global">
+    <div class="container">
+      <p class="section__eyebrow">00 / GLOBAL GOVERNANCE OBSERVATORY</p>
+      <h2 class="section__title">全球人工智能治理观察</h2>
+      <p class="section__desc">以主要监管区域、国际组织和全球标准为线索，观察 AI 治理规则的形成、实施进度与安全要求。</p>
+
+      <div class="gov-grid-2">
+        <article class="gov-card gov-lead">
+          <div class="gov-kicker">GLOBAL POLICY LANDSCAPE</div>
+          <h3>全球AI治理不是一套规则，而是多层次制度体系</h3>
+          <p>不同司法辖区在风险分级、责任主体、透明度、数据保护和技术标准方面采用不同路径。跨境经营和全球化部署需要按产品角色、服务对象、部署地域及数据流向分别判断。</p>
+          <div class="gov-stat-row">
+            <div><b>REGIONS</b><span>主要国家与地区</span></div>
+            <div><b>INSTITUTIONS</b><span>国际组织与标准机构</span></div>
+            <div><b>SECURITY</b><span>跨领域安全议题</span></div>
+          </div>
+        </article>
+        <article class="gov-card gov-focus">
+          <div class="gov-kicker">REGULATORY SPOTLIGHT</div>
+          <div class="gov-focus__date">2026 · 监管实施节点</div>
+          <h3>欧盟《人工智能法案》进入主要规则适用阶段</h3>
+          <p>2026年8月2日起，法案多数规则开始适用；高风险AI系统部分义务按后续实施时间表分阶段适用。企业需持续核验最新实施时间表及修订规则。</p>
+          <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline" target="_blank" rel="noopener">查看欧盟官方实施时间表 ↗</a>
+        </article>
+      </div>
+
+      <div class="gov-region-head" id="regions">
+        <div>
+          <div class="gov-kicker">REGIONAL GOVERNANCE</div>
+          <h3 class="gov-h3">重点国家与区域</h3>
+        </div>
+        <span>点击区域筛选下方全球文件</span>
+      </div>
+      <div class="gov-region-grid" id="jp-kr">
+        {regionCards.map((r) => (
+          <button type="button" class="gov-region-card" id={r.id} data-region={r.name}>
+            <span class="gov-region__code">{r.code}</span>
+            <b>{r.name}</b>
+            <small>{r.small}</small>
+            <i>{r.en}</i>
+          </button>
+        ))}
+      </div>
+
+      <div class="gov-region-head" id="intl">
+        <div>
+          <div class="gov-kicker">MULTILATERAL &amp; STANDARDS</div>
+          <h3 class="gov-h3">国际组织与标准体系</h3>
+        </div>
+      </div>
+      <div class="gov-institution-strip">
+        <a href="https://www.oecd.org/en/topics/ai-principles.html" target="_blank" rel="noopener"><b>OECD</b><span>AI原则与政策协同</span></a>
+        <a href="https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence" target="_blank" rel="noopener"><b>UNESCO</b><span>人工智能伦理建议书</span></a>
+        <a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener"><b>ISO/IEC</b><span>AI管理体系与国际标准</span></a>
+        <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><b>NIST</b><span>AI风险管理框架</span></a>
+      </div>
+
+      <div class="gov-library-head">
+        <div>
+          <div class="gov-kicker">GLOBAL DOCUMENT LIBRARY</div>
+          <h3 class="gov-h3">全球法规、政策与标准精选</h3>
+          <p>精选条目先行收录，持续扩展国家、地区、国际组织及行业监管资料。</p>
+        </div>
+        <div class="gov-filters">
+          <input id="globalSearch" type="search" placeholder="搜索文件、机构或关键词" aria-label="搜索全球文件" />
+          <select id="globalRegion" aria-label="按区域筛选">
+            <option value="">全部区域</option>
+            {globalRegions.map((r) => <option value={r}>{r}</option>)}
+          </select>
+          <select id="globalType" aria-label="按类型筛选">
+            <option value="">全部类型</option>
+            {globalTypes.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <span class="gov-count" id="globalCount" aria-live="polite">共 {globalDocs.length} 条</span>
+        </div>
+      </div>
+
+      <div class="gov-doc-grid gov-doc-grid--global" id="globalDocGrid">
+        {globalDocs.map((g) => (
+          <details class="gov-doc" data-region={g.region} data-gtype={g.type} data-q={searchBlobGlobal(g)}>
+            <summary>
+              <span class="gov-doc__top">
+                <span class="gov-tag">{g.regionCode}</span>
+                <span class="gov-tag gov-tag--dim">{g.type}</span>
+                <span class="gov-tag gov-tag--warm">{g.status}</span>
+              </span>
+              <h4 class="gov-doc__title">{g.title}</h4>
+              <p class="gov-doc__meta">{g.issuer} · {g.date}</p>
+              <p class="gov-doc__summary">{g.summary}</p>
+              <span class="gov-doc__more">展开治理要点 ＋</span>
+            </summary>
+            <div class="gov-doc__body">
+              <h5>核心治理与安全关注</h5>
+              <ul>{g.points.map((x) => <li>{x}</li>)}</ul>
+              <h5>机构建设参考</h5>
+              <ul>{g.tasks.map((x) => <li>{x}</li>)}</ul>
+              <p class="gov-boundary">适用边界：{g.basis}</p>
+              <a class="gov-source" href={g.url} target="_blank" rel="noopener">官方来源：{g.source} ↗</a>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="gov-empty" id="globalEmpty" hidden>没有找到匹配的全球治理资料，请调整筛选条件。</div>
+
+      <div class="gov-note">
+        说明：国际框架、原则和指南并不当然具有法律强制力；具体适用性应结合发布主体、法域、组织角色、服务对象及当地实施规则判断。欧盟AI法案实施节点已按欧盟官方服务台当前公布信息整理，后续如有修订应以官方最新版本为准。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="framework">
+    <div class="container">
+      <p class="section__eyebrow">01 / DOCUMENT LANDSCAPE</p>
+      <h2 class="section__title">中国人工智能治理体系</h2>
+      <p class="section__desc">先区分文件性质和约束方式，再分析具体安全要求。</p>
+
+      <div class="gov-type-grid">
+        {chinaTypeCards.map((c) => (
+          <article class="gov-type-card">
+            <div class="gov-type__no">{c.no}</div>
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+            <div class="gov-type__examples">{c.examples}</div>
+          </article>
+        ))}
+      </div>
+
+      <div class="gov-note">
+        <b>文件效力口径：</b>法律法规、部门规章、强制性标准、推荐性标准、政策文件、实践指南和白皮书分别标记。白皮书及专业建议不等同于法定义务；行业文件还需按主管部门、机构身份和业务场景判断适用范围。
+      </div>
+      <div class="gov-note">
+        <b>当前收录范围说明：</b>中国板块收录国家法律法规、AI专项监管、政务部署指引、国家政策、国家标准、通信/工业行业标准、TC260实践指南、行业监管和地方特色文件，并单独纳入征求意见稿与标准研制动态。目录仍不是全国所有地方和行业发文的穷尽清单，地方细则、团体标准、行业协会文件、白皮书及监管问答仍需持续增补复核。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="documents">
+    <div class="container">
+      <p class="section__eyebrow">02 / DOCUMENT LIBRARY</p>
+      <h2 class="section__title">中国法规政策与标准目录</h2>
+      <p class="section__desc">
+        已收录国家层面基础法规、AI专项政策、标准、实践指南及重点行业和地方文件；按类型、安全主题和适用行业筛选，展开查看安全要点与机构建设参考。
+      </p>
+
+      <div class="gov-spot-grid" aria-label="重点政策聚焦">
+        {spotlight.map((s) => (
+          <button type="button" class="gov-spot-card" data-spot={s.match} title="在文件目录中定位该政策">
+            <b>{s.label}</b>
+            <strong>{s.title}</strong>
+            <span>{s.desc}</span>
+            <em>{s.focus}</em>
+          </button>
+        ))}
+      </div>
+
+      <div class="gov-library-head">
+        <div>
+          <div class="gov-kicker">FILTER &amp; SEARCH</div>
+          <h3 class="gov-h3">筛选目录</h3>
+        </div>
+        <div class="gov-filters">
+          <input id="docSearch" type="search" placeholder="文件名称 / 发布机构 / 关键词" aria-label="搜索中国文件" />
+          <select id="typeFilter" aria-label="按文件类型筛选">
+            <option value="">全部文件类型</option>
+            {chinaTypes.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <select id="topicFilter" aria-label="按安全主题筛选">
+            <option value="">全部安全主题</option>
+            {chinaTopics.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <select id="industryFilter" aria-label="按适用领域筛选">
+            <option value="">全部适用领域</option>
+            {chinaIndustries.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <span class="gov-count" id="docCount" aria-live="polite">显示 {chinaDocs.length} / {chinaDocs.length} 条资料</span>
+        </div>
+      </div>
+
+      <div class="gov-doc-grid" id="docList">
+        {chinaDocs.map((d) => (
+          <details
+            class="gov-doc"
+            data-doc-id={d.id}
+            data-type={d.type}
+            data-topics={d.topics.join('|')}
+            data-industries={d.industries.join('|')}
+            data-q={searchBlobChina(d)}
+          >
+            <summary>
+              <span class="gov-doc__top">
+                <span class="gov-tag gov-tag--dim">{d.type}</span>
+                <span class="gov-tag gov-tag--warm">{d.status}</span>
+              </span>
+              <h4 class="gov-doc__title">{d.title}</h4>
+              <p class="gov-doc__meta">{d.issuer} · {d.date}</p>
+              <p class="gov-doc__summary">{d.summary}</p>
+              <span class="gov-doc__more">展开安全要点与建设参考 ＋</span>
+            </summary>
+            <div class="gov-doc__body">
+              <h5>文件核心内容</h5>
+              <p>{d.summary}</p>
+              <h5>安全要求关注点</h5>
+              <ul>{d.points.map((x) => <li>{x}</li>)}</ul>
+              <h5>机构建设参考</h5>
+              <ul>{d.tasks.map((x) => <li>{x}</li>)}</ul>
+              <p class="gov-boundary">适用边界：{d.basis}</p>
+              <a class="gov-source" href={d.url} target="_blank" rel="noopener">官方来源：{d.source} ↗</a>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="gov-empty" id="docEmpty" hidden>没有找到匹配的文件，请调整筛选条件。</div>
+
+      <div class="gov-note">
+        目录定位：中国资料库基于截至 2026-11-08 的扩充目录，兼收已发布文件、标准体系、征求意见稿及研制动态，不宣称穷尽全国所有发文。行业适用范围应按文件原文判断。正式用于合规决策前，应逐项核对最新原文、文号、效力状态、适用主体、条款和修订替代关系。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="domains">
+    <div class="container">
+      <p class="section__eyebrow">03 / SECURITY DOMAINS</p>
+      <h2 class="section__title">AI安全重点领域</h2>
+      <p class="section__desc">用安全问题组织不同文件中的关联要求，形成跨文件的知识视图。</p>
+      <div class="gov-domain-grid">
+        {domains.map((d) => (
+          <article class="gov-domain">
+            <div class="gov-domain__head">
+              <div class="gov-domain__icon" aria-hidden="true">{d.icon}</div>
+              <h3>{d.title}</h3>
+            </div>
+            <p>{d.desc}</p>
+            <div class="gov-domain__line"><b>关注文件：</b>{d.files}</div>
+            <div class="gov-domain__line"><b>建设重点：</b>{d.focus}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="industries">
+    <div class="container">
+      <p class="section__eyebrow">04 / INDUSTRY PERSPECTIVES</p>
+      <h2 class="section__title">重点行业适用视角</h2>
+      <p class="section__desc">共性法律法规为底座，行业监管要求、数据属性和业务风险形成差异化要求。</p>
+
+      <div class="gov-sector-toolbar">
+        <div class="gov-sector-tabs" id="sectorTabs">
+          {primaryIndustries.map((name, i) => (
+            <button type="button" class={'gov-sector-tab' + (i === 0 ? ' is-active' : '')} data-name={name}>{name}</button>
+          ))}
+        </div>
+        <label class="gov-sector-more-label" for="otherSectorSelect">更多行业</label>
+        <select id="otherSectorSelect" class="gov-sector-more" aria-label="选择其他行业">
+          <option value="">选择其他行业 / 领域</option>
+          {otherIndustries.map((n) => <option value={n}>{n}</option>)}
+        </select>
+      </div>
+
+      {industryPanels.map((ind, i) => (
+        <div class={'gov-sector-panel' + (i === 0 ? ' is-active' : '')} data-name={ind.name}>
+          <h3>{ind.name}行业 / 机构视角</h3>
+          <p class="gov-sector-intro">{ind.desc}</p>
+          <div class="gov-sector-insights">
+            <div class="gov-sector-box"><b>主要风险与治理关注</b><p>{ind.risk}</p></div>
+            <div class="gov-sector-box"><b>重点安全建设</b><p>{ind.focus}</p></div>
+            <div class="gov-sector-box"><b>主要法规与规范方向</b><p>{ind.reg}</p></div>
+          </div>
+          <div class="gov-related-head">
+            <h4>优先关注的行业关联文件</h4>
+            <span>优先呈现行业专项文件，再补充直接相关的通用要求 · 最多展示5项</span>
+          </div>
+          <div class="gov-related-grid">
+            {ind.related.length > 0 ? (
+              ind.related.map((x) => (
+                <article class="gov-related-card">
+                  <span class="gov-tag gov-tag--dim">{x.type}</span>
+                  <h5>{x.title}</h5>
+                  <p>{x.summary}</p>
+                  <button type="button" class="gov-linkbtn" data-jump={x.id}>查看条款与安全解读 →</button>
+                </article>
+              ))
+            ) : (
+              <div class="gov-empty">当前目录中暂未识别到足够明确的行业专项文件，可在上方文件目录中按行业继续检索。</div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="construction">
+    <div class="container">
+      <p class="section__eyebrow">05 / ORGANIZATIONAL FRAMEWORK</p>
+      <h2 class="section__title">各类机构AI安全建设框架</h2>
+      <p class="section__desc">不预设所有机构都要采购同一套产品，先识别主体责任、业务场景和适用要求，再形成管理、技术与运营措施。</p>
+
+      <div class="gov-table-wrap">
+        <table class="gov-matrix">
+          <thead>
+            <tr><th>建设层面</th><th>主要建设内容</th><th>典型交付物 / 可检查证据</th><th>重点适用对象</th></tr>
+          </thead>
+          <tbody>
+            {constructionRows.map((r) => (
+              <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gov-note">
+        <b>应用原则：</b>以上为通用建设参考框架。具体建设范围应依据机构性质（如是否为关键信息基础设施运营者、网络数据处理者或AI服务提供者）、行业监管规则、数据类型、服务对象和系统重要程度进行适用性分析。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="container">
+      <p class="section__eyebrow">06 / READING NOTES</p>
+      <h2 class="section__title">资料使用与更新说明</h2>
+      <p class="section__desc">让每一项安全要求都能找到来源，且不混淆文件效力。</p>
+
+      <div class="gov-notes">
+        <h3>建议每条文件记录至少包含以下字段</h3>
+        <p><b>基本信息：</b>文件名称、文件类型、发布机构、文号、发布日期、实施日期、适用地域、适用主体、现行效力状态、修订和替代关系。</p>
+        <p><b>安全解读：</b>安全领域、适用场景、原文条款、条款位置、要求类型、约束性质、企业/机构责任、建设措施、检查证据。</p>
+        <p><b>来源管理：</b>官方原文链接、原文文件、采集时间、版本号、核验时间、审核人和历史版本。</p>
+        <p><b>效力区分：</b>法律法规和部门规章、强制性标准、推荐性标准、政策文件、实践指南、白皮书分别管理；对征求意见稿、研制中标准、已废止文件单独标识。</p>
+      </div>
+
+      <p class="gov-footnote">
+        GLOBAL AI OBSERVATORY · 全球人工智能安全治理与合规知识中心 · 内容更新基准 2026-11-08；区分正式文件、行业标准、征求意见稿与研制动态，文件状态及安全解读以官方正式文本和最新效力核验结果为准
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const $id = (id) => document.getElementById(id);
+
+    // ---------- 全球文件筛选 ----------
+    const gGrid = $id('globalDocGrid');
+    const gCards = gGrid ? Array.from(gGrid.querySelectorAll('details.gov-doc')) : [];
+    const gSearch = $id('globalSearch');
+    const gRegion = $id('globalRegion');
+    const gType = $id('globalType');
+    const gCount = $id('globalCount');
+    const gEmpty = $id('globalEmpty');
+
+    function applyGlobal() {
+      if (!gGrid) return;
+      const q = ((gSearch && gSearch.value) || '').trim().toLowerCase();
+      const region = (gRegion && gRegion.value) || '';
+      const type = (gType && gType.value) || '';
+      let shown = 0;
+      gCards.forEach((card) => {
+        const ok = (!q || (card.dataset.q || '').includes(q)) &&
+          (!region || card.dataset.region === region) &&
+          (!type || card.dataset.gtype === type);
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (gCount) gCount.textContent = '显示 ' + shown + ' / ' + gCards.length + ' 条';
+      if (gEmpty) gEmpty.hidden = shown !== 0;
+    }
+    if (gSearch) gSearch.addEventListener('input', applyGlobal);
+    if (gRegion) gRegion.addEventListener('change', applyGlobal);
+    if (gType) gType.addEventListener('change', applyGlobal);
+
+    // ---------- 中国文件筛选 ----------
+    const dGrid = $id('docList');
+    const dCards = dGrid ? Array.from(dGrid.querySelectorAll('details.gov-doc')) : [];
+    const dSearch = $id('docSearch');
+    const dType = $id('typeFilter');
+    const dTopic = $id('topicFilter');
+    const dIndustry = $id('industryFilter');
+    const dCount = $id('docCount');
+    const dEmpty = $id('docEmpty');
+
+    function applyDocs() {
+      if (!dGrid) return;
+      const q = ((dSearch && dSearch.value) || '').trim().toLowerCase();
+      const type = (dType && dType.value) || '';
+      const topic = (dTopic && dTopic.value) || '';
+      const industry = (dIndustry && dIndustry.value) || '';
+      let shown = 0;
+      dCards.forEach((card) => {
+        const ok = (!q || (card.dataset.q || '').includes(q)) &&
+          (!type || card.dataset.type === type) &&
+          (!topic || (card.dataset.topics || '').split('|').includes(topic)) &&
+          (!industry || (card.dataset.industries || '').split('|').includes(industry));
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (dCount) dCount.textContent = '显示 ' + shown + ' / ' + dCards.length + ' 条资料';
+      if (dEmpty) dEmpty.hidden = shown !== 0;
+    }
+    if (dSearch) dSearch.addEventListener('input', applyDocs);
+    if (dType) dType.addEventListener('change', applyDocs);
+    if (dTopic) dTopic.addEventListener('change', applyDocs);
+    if (dIndustry) dIndustry.addEventListener('change', applyDocs);
+
+    function jumpToDoc(id) {
+      const card = document.querySelector('[data-doc-id="' + id + '"]');
+      if (!card) return;
+      if (dSearch) dSearch.value = '';
+      if (dType) dType.value = '';
+      if (dTopic) dTopic.value = '';
+      if (dIndustry) dIndustry.value = '';
+      applyDocs();
+      card.open = true;
+      const sec = $id('documents');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    }
+
+    // 重点政策聚焦卡片：按标题关键词定位中国文件
+    document.querySelectorAll('.gov-spot-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!dSearch) return;
+        if (dType) dType.value = '';
+        if (dTopic) dTopic.value = '';
+        if (dIndustry) dIndustry.value = '';
+        dSearch.value = btn.dataset.spot || '';
+        applyDocs();
+        const first = dCards.find((c) => !c.hidden);
+        if (first) first.open = true;
+        const sec = $id('documents');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 行业关联文件按钮委托
+    document.querySelectorAll('.gov-sector-panel').forEach((panel) => {
+      panel.addEventListener('click', (ev) => {
+        const target = ev.target instanceof Element ? ev.target.closest('[data-jump]') : null;
+        if (target) jumpToDoc(target.getAttribute('data-jump'));
+      });
+    });
+
+    // ---------- 行业视角切换 ----------
+    const sectorTabs = Array.from(document.querySelectorAll('.gov-sector-tab'));
+    const sectorPanels = Array.from(document.querySelectorAll('.gov-sector-panel'));
+    const otherSelect = $id('otherSectorSelect');
+    function showIndustry(name) {
+      let target = sectorPanels.find((p) => p.dataset.name === name) || sectorPanels[0];
+      if (!target) return;
+      sectorPanels.forEach((p) => p.classList.toggle('is-active', p === target));
+      sectorTabs.forEach((b) => b.classList.toggle('is-active', b.dataset.name === target.dataset.name));
+      if (otherSelect) {
+        const isPrimary = sectorTabs.some((b) => b.dataset.name === target.dataset.name);
+        otherSelect.value = isPrimary ? '' : target.dataset.name;
+      }
+    }
+    sectorTabs.forEach((b) => b.addEventListener('click', () => showIndustry(b.dataset.name)));
+    if (otherSelect) {
+      otherSelect.addEventListener('change', () => {
+        if (otherSelect.value) showIndustry(otherSelect.value);
+      });
+    }
+
+    // ---------- 区域卡片点击 ----------
+    document.querySelectorAll('.gov-region-card[data-region]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const region = btn.dataset.region;
+        if (region === '中国') {
+          const fw = $id('framework');
+          if (fw) fw.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (gRegion) gRegion.value = region;
+        applyGlobal();
+        if (gGrid) gGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ---------- 旧链接 hash 兼容 ----------
+    const regionNameBySlug = {};
+    document.querySelectorAll('.gov-region-card[data-region]').forEach((b) => {
+      if (b.id) regionNameBySlug[b.id] = b.dataset.region;
+    });
+    function applyLegacyHash() {
+      const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (!hash) return;
+      if (['home', 'global', 'framework', 'documents', 'domains', 'industries', 'construction', 'notes', 'jp-kr', 'regions', 'intl'].includes(hash)) {
+        if (hash === 'intl' && gRegion) {
+          gRegion.value = '国际组织';
+          applyGlobal();
+          if (gGrid) gGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+      if (hash === 'cn') {
+        const fw = $id('framework');
+        if (fw) fw.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (hash === 'cn-compliance') {
+        const sec = $id('documents');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (regionNameBySlug[hash]) {
+        if (gRegion) gRegion.value = regionNameBySlug[hash];
+        applyGlobal();
+        if (gGrid) gGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const queries = {
+        'owasp-llm': 'OWASP',
+        'mitre-atlas': 'MITRE',
+        'nist-rmf': 'NIST',
+        'iso-42001': 'ISO',
+        'csa-maestro': 'CSA',
+        'crest-ai': 'CREST',
+      };
+      if (queries[hash]) {
+        if (gSearch) gSearch.value = queries[hash];
+        if (gRegion) gRegion.value = '';
+        if (gType) gType.value = '';
+        applyGlobal();
+        if (gGrid) gGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    applyLegacyHash();
+    window.addEventListener('hashchange', applyLegacyHash);
+  </script>
 </BaseLayout>

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "g1",
+    "region": "欧盟",
+    "regionCode": "EU",
+    "title": "欧盟《人工智能法案》（Regulation (EU) 2024/1689）",
+    "type": "法律法规",
+    "issuer": "欧盟立法机构 / 欧盟委员会",
+    "date": "2024-08-01生效；分阶段适用",
+    "status": "已生效 / 分阶段适用",
+    "summary": "建立以风险为基础的统一AI监管框架，涵盖禁止性AI实践、高风险AI系统、通用人工智能模型、透明度义务及治理执法机制。",
+    "points": [
+      "按风险等级确定不同义务，需先判断系统类别、角色及预期用途。",
+      "通用人工智能模型提供者承担相应透明度、技术文档及版权政策等义务。",
+      "透明度条款自2026-08-02起适用；高风险系统相关规则按官方时间表后续分阶段适用。"
+    ],
+    "tasks": [
+      "建立面向欧盟市场的AI系统清单和风险分类流程。",
+      "识别提供者、部署者、进口商、分销商等角色及责任。",
+      "对高风险场景建立风险管理、数据治理、日志、人工监督和合规证据。"
+    ],
+    "basis": "欧盟法规，具有直接适用性；具体义务取决于系统类别、主体角色、地域联系及适用条款。实施时间表可能因后续修法调整。",
+    "source": "European Commission AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline",
+    "keywords": "AI Act 风险分级 GPAI 透明度 高风险系统"
+  },
+  {
+    "id": "g2",
+    "region": "美国",
+    "regionCode": "US",
+    "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+    "type": "监管框架",
+    "issuer": "美国国家标准与技术研究院（NIST）",
+    "date": "2023-01-26发布；持续更新配套资源",
+    "status": "自愿性风险管理框架",
+    "summary": "帮助组织在AI系统设计、开发、部署和使用过程中识别、评估和管理风险。核心功能为Govern、Map、Measure、Manage。",
+    "points": [
+      "以治理、映射、测量、管理四项核心功能组织AI风险管理活动。",
+      "框架为自愿采用，不应直接等同于美国联邦法律强制义务。",
+      "NIST官网显示AI RMF 1.0正在修订，并持续发布专题画像和配套资源。"
+    ],
+    "tasks": [
+      "建立AI风险治理职责和跨部门管理机制。",
+      "按场景识别影响、风险来源、受影响群体和生命周期节点。",
+      "形成测试评估、监测、风险处置及持续改进证据。"
+    ],
+    "basis": "NIST自愿性框架；可能被行业合同、采购规范或组织内部制度引用，需分别判断其约束来源。",
+    "source": "NIST",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "keywords": "AI RMF Govern Map Measure Manage 风险治理"
+  },
+  {
+    "id": "g3",
+    "region": "美国",
+    "regionCode": "US",
+    "title": "NIST AI 600-1：生成式人工智能风险管理画像",
+    "type": "实践指南",
+    "issuer": "美国国家标准与技术研究院（NIST）",
+    "date": "2024-07-26发布",
+    "status": "自愿性配套指南",
+    "summary": "作为AI RMF的生成式AI专题画像，归纳生成式AI特有风险并提出风险管理行动，覆盖模型开发、使用和评估。",
+    "points": [
+      "关注生成式AI特有风险，如内容真实性、数据隐私、信息完整性和人机交互风险。",
+      "将生成式AI风险映射至AI RMF的治理、映射、测量和管理功能。"
+    ],
+    "tasks": [
+      "针对模型和应用场景建立生成式AI风险清单。",
+      "开展红队测试、输出评估、数据保护和运行监测。"
+    ],
+    "basis": "NIST技术指南，不是法律法规；适合用于企业生成式AI风险管理基线。",
+    "source": "NIST",
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "keywords": "Generative AI Profile NIST 600-1"
+  },
+  {
+    "id": "g4",
+    "region": "英国",
+    "regionCode": "UK",
+    "title": "AI regulation: a pro-innovation approach（政府监管框架回应）",
+    "type": "政策框架",
+    "issuer": "英国科学、创新与技术部（DSIT）",
+    "date": "2024-02-06更新",
+    "status": "政策框架 / 监管原则路径",
+    "summary": "英国采取跨领域原则导向的AI监管路径，由现有行业监管机构结合各自职责落实安全、透明、公平、问责和可争议性等原则。",
+    "points": [
+      "以跨领域原则指导监管机构，而非单一横向AI法案模式。",
+      "依托既有监管机构和部门职权，将原则转化为行业监管实践。"
+    ],
+    "tasks": [
+      "梳理产品和服务涉及的英国行业监管机构及既有法律要求。",
+      "将安全、透明、公平、问责和申诉机制映射到产品控制。"
+    ],
+    "basis": "政府政策回应文件，不等同于独立的综合性AI法案；应结合后续监管机构文件和现行法律判断。",
+    "source": "GOV.UK / DSIT",
+    "url": "https://www.gov.uk/government/consultations/ai-regulation-a-pro-innovation-approach-policy-proposals/outcome/a-pro-innovation-approach-to-ai-regulation-government-response",
+    "keywords": "英国 pro-innovation principles regulator"
+  },
+  {
+    "id": "g11",
+    "region": "日本",
+    "regionCode": "JP",
+    "title": "AI事業者ガイドライン 第1.2版",
+    "type": "实践指南",
+    "issuer": "日本经济产业省（METI）等",
+    "date": "2026-03-31汇总第1.2版",
+    "status": "最新版指南 / 自愿性指导",
+    "summary": "面向AI开发者、提供者和业务使用者的综合性指南，整合AI治理原则与风险管理实践，支持组织建立AI治理并开展生命周期管理。",
+    "points": [
+      "区分AI开发者、AI提供者和AI业务使用者等主体角色。",
+      "强调管理层参与、风险识别、治理机制和持续监测。",
+      "第1.2版提供配套检查清单、工作表及国际指南参照资料。"
+    ],
+    "tasks": [
+      "按开发、提供和使用角色分配AI治理责任。",
+      "建立AI风险评估、供应链管理、透明度和持续改进机制。"
+    ],
+    "basis": "政府部门发布的业务指南，属于实践指导，不应直接等同于法律强制义务。",
+    "source": "日本经济产业省（METI）",
+    "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html",
+    "keywords": "日本 AI Guidelines for Business 第1.2版"
+  },
+  {
+    "id": "g12",
+    "region": "韩国",
+    "regionCode": "KR",
+    "title": "Framework Act on the Development of Artificial Intelligence and the Creation of a Foundation for Trust（AI Basic Act）",
+    "type": "法律法规",
+    "issuer": "韩国国家法律信息中心 / 科学技术信息通信部",
+    "date": "2025-01-21制定；2026-01-22施行；2026-07-21修订文本施行",
+    "status": "已生效 / 含后续修法安排",
+    "summary": "韩国AI基本法建立AI产业发展与可信AI使用的基础制度，涵盖国家AI治理、产业支持、透明度和安全等内容，并由实施令及配套指南细化。",
+    "points": [
+      "建立国家层面的AI治理和政策协调机制。",
+      "围绕AI透明度、安全和可信使用形成基础制度要求。",
+      "2026年修订文本自2026-07-21施行；另有2026-10-20公布、计划2027-04-21施行的后续修法，应区分已生效与待实施条款。"
+    ],
+    "tasks": [
+      "识别在韩国开展AI业务时的主体角色和服务类型。",
+      "跟踪实施令、透明度指南及过渡期安排，形成适用义务清单。",
+      "对高影响AI、透明度和安全相关要求保留评估及合规证据。"
+    ],
+    "basis": "韩国法律，适用范围和具体义务以现行法条、实施令及配套规则为准；后续修法尚未生效的条款不得提前标记为现行义务。",
+    "source": "韩国国家法律信息中心 / MSIT",
+    "url": "https://www.law.go.kr/lsInfoP.do?chrClsCd=010203&lsiSeq=282791&urlMode=engLsInfoR&viewCls=engLsInfoR",
+    "keywords": "韩国 AI Basic Act 人工智能基本法 透明度 高影响AI"
+  },
+  {
+    "id": "g5",
+    "region": "新加坡",
+    "regionCode": "SG",
+    "title": "Model AI Governance Framework for Agentic AI（v1.5）",
+    "type": "实践指南",
+    "issuer": "新加坡资讯通信媒体发展局（IMDA）",
+    "date": "2026-01-22发布；2026-05-20更新",
+    "status": "实践框架 / 非强制性指南",
+    "summary": "面向企业安全、负责任地部署智能体，强调事前评估并限定智能体能力、人类责任与审批节点、全生命周期技术控制以及终端用户透明度和培训。",
+    "points": [
+      "事前评估智能体用例风险并限制其权限和可执行范围。",
+      "设置有意义的人类监督和高影响操作审批节点。",
+      "贯穿智能体生命周期配置技术控制，关注多智能体、第三方智能体和自动化偏差。"
+    ],
+    "tasks": [
+      "建立智能体身份、工具、权限和可执行动作清单。",
+      "对转账、删除、发布、外部通信等高影响操作设置人工确认。",
+      "开展运行监测、行为审计、异常终止和第三方智能体风险管理。"
+    ],
+    "basis": "新加坡政府发布的治理框架和实践指南，不是强制性法律；可作为企业智能体治理的实践参考。",
+    "source": "IMDA / Ministry of Digital Development and Information",
+    "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai",
+    "keywords": "Agentic AI 智能体 人类监督 多智能体 OpenClaw"
+  },
+  {
+    "id": "g6",
+    "region": "东盟",
+    "regionCode": "ASEAN",
+    "title": "ASEAN Guide on AI Governance and Ethics",
+    "type": "实践指南",
+    "issuer": "东盟秘书处",
+    "date": "2024年发布",
+    "status": "区域性自愿指南",
+    "summary": "为东盟地区组织设计、开发和部署传统AI提供实践指导，推动区域治理框架协调和跨法域互操作。",
+    "points": [
+      "面向商业及非军事/非双用途传统AI应用提供治理建议。",
+      "强调区域层面政策协调和不同治理框架之间的互操作。"
+    ],
+    "tasks": [
+      "跨东盟开展业务时建立国家/地区规则差异清单。",
+      "将治理原则转化为组织内部AI开发和部署流程。"
+    ],
+    "basis": "区域性实践指南，不具有统一的超国家强制法律效力；成员经济体本地法律仍需分别适用。",
+    "source": "ASEAN Secretariat",
+    "url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/",
+    "keywords": "ASEAN 东盟 AI治理 伦理 区域互操作"
+  },
+  {
+    "id": "g7",
+    "region": "东盟",
+    "regionCode": "ASEAN",
+    "title": "Expanded ASEAN Guide on AI Governance and Ethics – Generative AI",
+    "type": "实践指南",
+    "issuer": "东盟秘书处",
+    "date": "2025年发布",
+    "status": "区域性自愿指南",
+    "summary": "在东盟AI治理与伦理指南基础上补充生成式AI政策建议，覆盖问责、数据、可信开发部署、事件报告、测试保障、安全、内容来源和安全对齐研发等维度。",
+    "points": [
+      "围绕九个生态维度提出生成式AI治理建议。",
+      "将安全、测试保障、事件报告和内容来源纳入生成式AI治理议题。"
+    ],
+    "tasks": [
+      "将生成式AI模型、数据、内容来源和事件响应纳入治理控制。",
+      "跨境服务时结合各成员经济体的具体法规和监管要求落地。"
+    ],
+    "basis": "区域性政策指南，不等同于成员国法律或强制性标准。",
+    "source": "ASEAN Secretariat",
+    "url": "https://asean.org/book/expanded-asean-guide-on-ai-governance-and-ethics-generative-ai/",
+    "keywords": "ASEAN Generative AI 生成式AI安全"
+  },
+  {
+    "id": "g8",
+    "region": "国际组织",
+    "regionCode": "OECD",
+    "title": "OECD AI Principles（2024年更新）",
+    "type": "治理原则",
+    "issuer": "经济合作与发展组织（OECD）",
+    "date": "2019年通过；2024-05-03更新",
+    "status": "国际组织建议 / 政策原则",
+    "summary": "提出创新、可信赖且尊重人权和民主价值的AI原则，为政策制定者和AI参与者提供国际层面的原则性指导。",
+    "points": [
+      "2024年更新后更明确涉及隐私、知识产权、安全、信息完整性和负责任商业行为。",
+      "强调AI系统生命周期责任及跨司法辖区政策互操作。"
+    ],
+    "tasks": [
+      "将原则映射到组织AI治理政策、风险管理和供应链管理。",
+      "关注信息完整性、透明披露、隐私和安全等跨境共性议题。"
+    ],
+    "basis": "OECD理事会建议及国际治理原则，不是直接适用于企业的国内法；各国采纳和转化方式不同。",
+    "source": "OECD",
+    "url": "https://www.oecd.org/en/topics/ai-principles.html",
+    "keywords": "OECD 原则 可信AI 国际协同"
+  },
+  {
+    "id": "g9",
+    "region": "国际组织",
+    "regionCode": "UNESCO",
+    "title": "Recommendation on the Ethics of Artificial Intelligence",
+    "type": "治理原则",
+    "issuer": "联合国教科文组织（UNESCO）",
+    "date": "2021-11-23通过",
+    "status": "国际组织伦理建议书",
+    "summary": "提出以人权、尊严、环境和社会福祉为基础的AI伦理治理建议，覆盖政策行动、伦理影响、数据治理、教育和能力建设等。",
+    "points": [
+      "强调人权、尊严、公平、透明、问责和人类监督。",
+      "为成员国制定AI伦理政策和治理机制提供指导。"
+    ],
+    "tasks": [
+      "将伦理影响评估纳入高影响AI项目治理。",
+      "建立透明度、问责、人工监督和利益相关方参与机制。"
+    ],
+    "basis": "UNESCO建议书，属于国际规范性政策指导，不是直接对企业产生统一法律义务的条约。",
+    "source": "UNESCO",
+    "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+    "keywords": "UNESCO 伦理 人权 透明 问责"
+  },
+  {
+    "id": "g10",
+    "region": "国际组织",
+    "regionCode": "ISO/IEC",
+    "title": "ISO/IEC 42001:2023 — Artificial intelligence management system",
+    "type": "国际标准",
+    "issuer": "国际标准化组织（ISO）/ 国际电工委员会（IEC）",
+    "date": "2023-12发布",
+    "status": "已发布国际标准",
+    "summary": "规定组织建立、实施、维护和持续改进人工智能管理体系（AIMS）的要求，适用于开发、提供或使用AI产品与服务的组织。",
+    "points": [
+      "采用管理体系方法建立AI治理政策、目标、流程和持续改进机制。",
+      "将AI风险与机会管理纳入组织管理体系。",
+      "适用于不同规模和行业组织，但认证、合同和监管效力需分别判断。"
+    ],
+    "tasks": [
+      "开展AI管理体系范围界定、角色责任和风险评估。",
+      "建立AI系统生命周期控制、供应商管理、影响评估和内部审核机制。"
+    ],
+    "basis": "国际标准；在特定司法辖区并不当然等同于法律强制要求，是否认证或采用取决于组织目标、合同和监管环境。",
+    "source": "ISO",
+    "url": "https://www.iso.org/standard/42001",
+    "keywords": "ISO IEC 42001 AIMS 人工智能管理体系"
+  }
+]
