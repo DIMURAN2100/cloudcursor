@@ -1,112 +1,94 @@
 ---
-/**
- * 情报 → 学习 → 落地闭环：四象限卡片，替代手绘 SVG。
- */
 const title = '情报 → 学习 → 落地闭环';
-
 const nodes = [
   { id: 'brief', num: '01', title: '每日简报', desc: '全球 AI 安全公开动态，按要点结构化为可溯源条目。' },
   { id: 'theme', num: '02', title: '主题沉淀', desc: '要点自动挂接到四大主题与研究维度，形成知识结构。' },
-  { id: 'path',  num: '03', title: '学习路径', desc: '从威胁面到检查清单，安全工程师五步闭环。' },
+  { id: 'topic', num: '03', title: '专题聚合', desc: '要点与治理法规按专题交叉聚合，沉淀可检索的长期知识。' },
   { id: 'check', num: '04', title: '清单与复盘', desc: '把技术发现转成可追踪控制项，反哺下一轮观察。' },
 ];
 ---
 
-<figure class="diagram loop-diagram" aria-label={title}>
-  <div class="loop-diagram__grid">
-    {nodes.map((n) => (
-      <article class="loop-diagram__card">
-        <span class="loop-diagram__num">{n.num}</span>
-        <strong>{n.title}</strong>
-        <p>{n.desc}</p>
-      </article>
+<figure class="diagram lp" aria-label={title}>
+  <div class="lp__flow">
+    {nodes.map((n, i) => (
+      <>
+        <article class="lp__node">
+          <span class="lp__num">{n.num}</span>
+          <strong>{n.title}</strong>
+          <p>{n.desc}</p>
+        </article>
+        {i < nodes.length - 1 && <span class="lp__arrow" aria-hidden="true">→</span>}
+      </>
     ))}
   </div>
-  <figcaption class="panel">
-    <h3>{title}</h3>
+  <div class="lp__return"><span>↺ 反哺下一轮观察</span></div>
+  <figcaption class="lp__caption">
+    <div>
+      <span>OPERATING LOOP</span>
+      <h3>{title}</h3>
+    </div>
     <p>解释本站如何把新闻原料转成可学习、可执行的安全动作。</p>
   </figcaption>
 </figure>
 
 <style>
-  .loop-diagram {
+  .lp {
     padding: 1.4rem;
-    background: rgba(8, 14, 26, 0.72);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+    border-color: var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
   }
-  .loop-diagram__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
-    position: relative;
+  .lp__flow { display: flex; align-items: stretch; gap: 0.5rem; }
+  .lp__node {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.95rem 0.9rem 0.85rem;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--signal);
+    background: var(--bg-2);
+    border-radius: 2px;
   }
-  .loop-diagram__card {
-    position: relative;
-    padding: 1rem 1rem 1rem 2.6rem;
-    border: 1px solid rgba(240, 160, 122, 0.22);
-    background: rgba(10, 18, 32, 0.72);
-  }
-  .loop-diagram__num {
-    position: absolute;
-    left: 0.8rem;
-    top: 0.95rem;
-    color: var(--signal-dark);
+  .lp__num { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--signal); }
+  .lp__node strong { font-family: var(--font-display); font-size: 0.95rem; color: var(--ink); }
+  .lp__node p { margin: 0; color: var(--muted); font-size: 0.72rem; line-height: 1.65; }
+  .lp__arrow {
+    align-self: center;
+    color: var(--signal);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.78rem;
   }
-  .loop-diagram__card strong {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    color: var(--ink-dark);
+  .lp__return {
+    margin: 0.8rem 1rem 0;
+    padding: 0.45rem 0.6rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 2px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
   }
-  .loop-diagram__card p {
-    margin: 0.3rem 0 0;
-    color: var(--muted-dark);
-    font-size: 0.75rem;
+  .lp__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
   }
-  /* 箭头连接（桌面端） */
-  @media (min-width: 720px) {
-    .loop-diagram__card:nth-child(1)::after {
-      content: '→';
-      position: absolute;
-      right: -0.65rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--signal-dark);
-      font-family: var(--font-mono);
-      z-index: 2;
-    }
-    .loop-diagram__card:nth-child(2)::after {
-      content: '↓';
-      position: absolute;
-      bottom: -0.95rem;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--signal-dark);
-      font-family: var(--font-mono);
-      z-index: 2;
-    }
-    .loop-diagram__card:nth-child(3)::after {
-      content: '←';
-      position: absolute;
-      left: -0.65rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--signal-dark);
-      font-family: var(--font-mono);
-      z-index: 2;
-    }
-    .loop-diagram__card:nth-child(4)::after {
-      content: '↑';
-      position: absolute;
-      top: -0.95rem;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--signal-dark);
-      font-family: var(--font-mono);
-      z-index: 2;
-    }
-  }
-  @media (max-width: 719px) {
-    .loop-diagram__grid { grid-template-columns: 1fr; }
+  .lp__caption span { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; color: var(--signal); }
+  .lp__caption h3 { margin: 0.25rem 0 0; font-family: var(--font-display); font-size: 1.05rem; }
+  .lp__caption p { margin: 0; max-width: 520px; color: var(--muted); font-size: 0.72rem; line-height: 1.7; }
+
+  @media (max-width: 860px) {
+    .lp__flow { flex-direction: column; }
+    .lp__arrow { transform: rotate(90deg); align-self: center; }
+    .lp__return { margin-inline: 0; }
   }
 </style>

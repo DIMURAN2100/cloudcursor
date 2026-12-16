@@ -2,31 +2,32 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ThreatSurfaceDiagram from '../../components/ThreatSurfaceDiagram.astro';
 import LearningLoopDiagram from '../../components/LearningLoopDiagram.astro';
-import PathDiagram from '../../components/PathDiagram.astro';
 ---
 
-<BaseLayout title="架构图" description="威胁面、学习闭环与角色路径三张认知图。">
+<BaseLayout title="架构图" description="AI 系统威胁面链路与情报学习闭环两张认知图。">
   <section class="page-hero">
     <div class="container">
+      <p class="section__eyebrow">ARCHITECTURE &amp; MENTAL MODELS</p>
       <h1>架构图</h1>
-      <p>每张图只解决一个认知问题：看清结构、理解机制、知道从哪学起。</p>
+      <p>两张认知图，各解决一个问题：看清 AI 系统的威胁面结构，理解本站的情报闭环机制。</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container" style="display:grid;gap:2.5rem">
-      <div>
-        <p class="section__eyebrow">01 · 首页 / 主题总览</p>
-        <ThreatSurfaceDiagram />
-      </div>
-      <div>
-        <p class="section__eyebrow">02 · 方法页 / 本站机制</p>
-        <LearningLoopDiagram />
-      </div>
-      <div>
-        <p class="section__eyebrow">03 · 学习路径页</p>
-        <PathDiagram />
-      </div>
+  <section class="section" id="threat-surface">
+    <div class="container">
+      <p class="section__eyebrow">01 / THREAT SURFACE</p>
+      <h2 class="section__title">AI 系统威胁面链路</h2>
+      <p class="section__desc">沿一次 AI 任务的执行链，逐层看攻击面与对应的控制重点；治理控制面贯穿每一层。</p>
+      <ThreatSurfaceDiagram />
+    </div>
+  </section>
+
+  <section class="section" id="learning-loop">
+    <div class="container">
+      <p class="section__eyebrow">02 / OPERATING LOOP</p>
+      <h2 class="section__title">情报 → 学习 → 落地闭环</h2>
+      <p class="section__desc">新闻原料如何变成可学习、可执行的安全动作，再反哺下一轮观察。</p>
+      <LearningLoopDiagram />
     </div>
   </section>
 </BaseLayout>

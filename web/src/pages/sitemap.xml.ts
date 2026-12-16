@@ -11,7 +11,6 @@ const STATIC_PAGES = [
   'governance/',
   'landscape/',
   'glossary/',
-  'path/',
   'about/',
   'diagrams/',
 ];
