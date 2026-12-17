@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "headline": "代理配置文件成为新入口，智能体把漏洞利用压进小时级，独立评估被推向发布前。",
+  "execSummary": [
+    {
+      "title": "代理配置变供应链入口",
+      "insight": "12 月 15 日 TechCrunch 报道的 AI-Hulud 蠕虫改了入口：不再等开发者安装恶意包，而是用窃取的 GitHub 令牌向仓库写入 Claude、Gemini、Cursor 与 VS Code 会自动读取的代理配置文件，打开文件夹即拉起约 7MB 的凭据窃取器。AIR 称 44 分钟内文件落入 345 个仓库，截至报告约 385 个仓库受影响，攻击者还借 deploy-pipeline-action 向工作流注入步骤。应排查这些配置文件、异常提交与工作流，移除钩子并轮换令牌和 CI 密钥。",
+      "action": "排查仓库里的代理配置文件、deploy-pipeline-action 步骤与异常 Trigger CI 提交，移除钩子并轮换 GitHub 令牌与 CI 密钥。"
+    },
+    {
+      "title": "智能体把利用压到小时级",
+      "insight": "AI 正把漏洞利用压缩到小时级。OpenAI 12 月 15 日发布研究称，GPT-6 Cyber 在 NGINX HTTP/2 漏洞 CVE-2026-123007 的测试里，能根据运行时堆内存反馈改写利用路径，固定脚本在高负载下每次失败，该代理每次成功；修复版本为 1.31.9 和 1.30.7。Wiz 同日的 NemesIIS 复盘披露，一名操作者用 Grok Build 调度智能体，不到 90 分钟从一条指令做到 570 台 IIS 服务器代码执行。防御方需按实际可利用性调整修复优先级，并轮换暴露主机的 ASP.NET machine key。",
+      "action": "核对 NGINX 与 IIS 修复版本；对暴露过的 IIS 轮换 ASP.NET machine key，并按实际利用成功率调整修复顺序。"
+    },
+    {
+      "title": "独立评估被推上前置闸门",
+      "insight": "追责压力正从立法扩展到法院。12 月 16 日，美国罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长起诉 Alphabet、OpenAI、Meta 及阿里巴巴、DeepSeek 等十家 AI 公司，请求在高风险系统通过独立安全验证前暂停开发发布，并设法院批准的安全评估者。同日见报的众议院 SAFE AI Act 讨论稿则由商务部 CAISI 主导发布前评估；草案仍在征求意见，两者都不构成现行合规义务，目前只需跟踪程序进展。",
+      "action": "跟踪四州诉讼与 SAFE AI Act 草案的程序节点，暂不据此启动整改。"
+    },
+    {
+      "title": "厂商把红队并入编码平台",
+      "insight": "12 月 16 日，Cognition 宣布收购安全研究公司 Zellic 及其自主安全系统 V12，并把相关能力并入 Devin Security，包括 Devin Red Teaming。Cognition 称 Zellic 近六个月向 100 多家组织提交漏洞披露，V12 源自 DARPA AI Cyber Challenge 研究，并称其拿到迄今支付给 AI 智能体的最大一笔 250 万美元漏洞赏金。上述战绩均为厂商单方披露；对买方而言，漏洞发现与验证能力正被嵌入编码智能体平台，选型时应核验覆盖范围与人工复核边界。",
+      "action": "评估 Devin Red Teaming 等产品时要求演示真实漏洞复现与人工复核流程。"
+    }
+  ],
+  "classifications": {
+    "2026-12-17-brief-3fc755d205c0#2": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    },
+    "2026-12-17-brief-3fc755d205c0#5": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    }
+  }
+}

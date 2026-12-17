@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "terms": [
     {
       "term": "提示注入",
@@ -1650,6 +1650,13 @@
       "term": "正版代理征用",
       "en": "Genuine Agent Co-option",
       "definition": "正版代理征用是攻击者安装官方编码代理并打开自动批准，再把攻击者编写的提示交给它执行。微软12月8日的活动因此收集系统信息和浏览器 cookie，只核对安装包是否官方会漏掉自动批准和外来提示。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
+    },
+    {
+      "term": "代理配置文件",
+      "en": "Agent Config Files",
+      "definition": "AI 编码助手打开项目时自动读取的仓库配置文件，如 .claude/settings.json、.cursor/rules，可定义钩子与启动动作。攻击者拿到仓库写权限后，可借其在开发者打开文件夹时执行代码，应纳入代码审查与仓库监控。",
       "theme": "ai-self",
       "dimension": "agent-security"
     }
