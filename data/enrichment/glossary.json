@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "terms": [
     {
       "term": "提示注入",
@@ -1659,6 +1659,13 @@
       "definition": "AI 编码助手打开项目时自动读取的仓库配置文件，如 .claude/settings.json、.cursor/rules，可定义钩子与启动动作。攻击者拿到仓库写权限后，可借其在开发者打开文件夹时执行代码，应纳入代码审查与仓库监控。",
       "theme": "ai-self",
       "dimension": "agent-security"
+    },
+    {
+      "term": "虚拟密钥",
+      "en": "Virtual Key",
+      "definition": "虚拟密钥是 AI 网关发给调用方的受限令牌，用来限定可用模型与预算。LiteLLM 12 月公告中，持有任意一把虚拟密钥即可利用严重漏洞接管代理管理员，升级后应轮换上游密钥。",
+      "theme": "infra-cve",
+      "dimension": "ai-runtime"
     }
   ]
 }
