@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19",
+  "execSummary": [
+    {
+      "insight": "12 月 17 至 18 日，三个 9 分以上漏洞落在 AI 控制面：Prism Coder 的 HTTP bridge 未认证即把请求转发到内部 MCP 网关，远程方可读取并篡改智能体的持久项目记忆（CVE-2026-97392，修于 19.2.5）；Agentica 借提示注入触发 fsmonitor 命令实现沙箱逃逸（CVE-2026-154724，修于 1.6.6）；Google Cloud Vertex AI 训练作业可取得服务代理凭据提权（CVE-2026-137925，Google 称 11 月 9 日已修）。部署方应升级并复核近期记忆与凭据变更。"
+    },
+    {
+      "insight": "AI 挖洞进入小时级并直接落地实战。12 月 16 日 Google 发布前沿防御模型 Gemini Titanium，五名研究员在 48 小时窗口内借其上报逾 100 个 0-day，Chromium 评估检出 140 个此前未知漏洞、为同级竞品 5 倍，均为厂商披露。几乎同时，Anthropic OSS Scanner 发现的 Drupal JSON:API 信息泄露漏洞（CVE-2026-154269）在补丁发布当天即在野利用，未认证攻击者可读取受限数据。已启用 JSON:API 的站点应立即升级，短期无法升级先卸载该模块。"
+    },
+    {
+      "insight": "ReliaQuest 12 月 17 日报告称，智能体攻击框架（AOF）占其 9 至 11 月调查关键事件的三分之一；ARTEX 等框架可让操作者用自然语言自动规划攻击、协调 AI 工作节点并在失败时改道，降低入侵门槛。入口仍是未认证上传、代码注入、SQL 注入与暴露主机，但进入后的发现与横向明显加快。企业应结合其独特命名痕迹狩猎，并在封堵入口后轮换已泄露凭据。"
+    },
+    {
+      "insight": "AI 数据标注公司 Mercor 12 月 17 日公开承认一起安全事件影响其基础设施的有限部分，部分客户暂停项目配合审查，事件 24 小时内受控，但公告未说明事件性质与是否涉数据泄露；此前 Google、Anthropic 先后暂停与其合作。依赖 AI 标注或评测供应商的企业应复核访问范围、数据隔离与暂停项目的替代安排。"
+    }
+  ],
+  "classifications": {
+    "2026-12-19-brief-ffbf2dfb322e#4": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    },
+    "2026-12-19-brief-ffbf2dfb322e#5": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    },
+    "2026-12-19-brief-ffbf2dfb322e#6": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    }
+  }
+}

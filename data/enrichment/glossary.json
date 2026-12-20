@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "terms": [
     {
       "term": "提示注入",
@@ -1666,6 +1666,13 @@
       "definition": "虚拟密钥是 AI 网关发给调用方的受限令牌，用来限定可用模型与预算。LiteLLM 12 月公告中，持有任意一把虚拟密钥即可利用严重漏洞接管代理管理员，升级后应轮换上游密钥。",
       "theme": "infra-cve",
       "dimension": "ai-runtime"
+    },
+    {
+      "term": "智能体攻击框架",
+      "en": "Agentic Offensive Framework (AOF)",
+      "definition": "让操作者用自然语言下达目标后自动规划攻击、协调 AI 工作节点并在失败时改道的攻击框架，ARTEX 等属此类。ReliaQuest 称其调查的关键事件约三分之一涉及此类框架，应结合其命名痕迹狩猎并在封堵入口后轮换已泄露凭据。",
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
     }
   ]
 }
