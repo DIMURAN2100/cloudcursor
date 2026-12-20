@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "terms": [
     {
       "term": "提示注入",
@@ -1673,6 +1673,13 @@
       "definition": "让操作者用自然语言下达目标后自动规划攻击、协调 AI 工作节点并在失败时改道的攻击框架，ARTEX 等属此类。ReliaQuest 称其调查的关键事件约三分之一涉及此类框架，应结合其命名痕迹狩猎并在封堵入口后轮换已泄露凭据。",
       "theme": "ai-defense",
       "dimension": "detection-intel"
+    },
+    {
+      "term": "AI-Hulud",
+      "en": "AI-Hulud",
+      "definition": "Shai-Hulud 蠕虫的新变种，利用窃取的 GitHub 令牌篡改仓库并写入针对编码助手的恶意指令文件，开发者打开仓库时助手读取即执行。防护要点是收紧仓库写权限、轮换令牌，并限制编码代理自动执行仓库内指令。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
     }
   ]
 }
