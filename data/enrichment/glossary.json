@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "terms": [
     {
       "term": "提示注入",
@@ -1680,6 +1680,13 @@
       "definition": "Shai-Hulud 蠕虫的新变种，利用窃取的 GitHub 令牌篡改仓库并写入针对编码助手的恶意指令文件，开发者打开仓库时助手读取即执行。防护要点是收紧仓库写权限、轮换令牌，并限制编码代理自动执行仓库内指令。",
       "theme": "ai-self",
       "dimension": "agent-security"
+    },
+    {
+      "term": "EtherHiding",
+      "en": "EtherHiding",
+      "definition": "把恶意 C2 地址写入以太坊等公链智能合约、由恶意程序运行时读取的隐蔽通信手法。合约公开且难以删改，攻击者可借此更换备用域名、规避封禁，防御需监测合约查询与异常域名解析。",
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
     }
   ]
 }

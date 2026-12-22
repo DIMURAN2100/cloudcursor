@@ -89,7 +89,7 @@ function extractHighlights(raw: string, filename: string): Highlight[] {
 
   for (const block of blocks) {
     const m = block.match(
-      /\*\*\[(\d+)\]\s*(.+?)\*\*\s*\n(?:📌\s*)?类型[：:]\s*(.+?)\s*\n+([\s\S]*?)(?=\n(?:🔗\s*)?来源[：:]|\n!\[|$)/,
+      /\*\*\[(\d+)\]\s*(.+?)\*\*\s*\n(?:[^\s：:]{1,3}\s*)?类型[：:]\s*(.+?)\s*\n+([\s\S]*?)(?=\n(?:[^\s：:]{1,3}\s*)?来源[：:]|\n!\[|$)/,
     );
     if (!m) continue;
     const summary = m[4].replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
