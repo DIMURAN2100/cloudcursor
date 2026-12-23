@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "terms": [
     {
       "term": "提示注入",
@@ -1687,6 +1687,13 @@
       "definition": "把恶意 C2 地址写入以太坊等公链智能合约、由恶意程序运行时读取的隐蔽通信手法。合约公开且难以删改，攻击者可借此更换备用域名、规避封禁，防御需监测合约查询与异常域名解析。",
       "theme": "ai-defense",
       "dimension": "detection-intel"
+    },
+    {
+      "term": "安全监督代理",
+      "en": "Security Oversight Agent",
+      "definition": "Google DeepMind 在智能体工具调用到达主机或网络前执行确定性策略检查、必要时调用 LLM 判断意图的运行时组件。它把动作闸门前移，并为每次裁决留下可回溯的规则依据。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
     }
   ]
 }
