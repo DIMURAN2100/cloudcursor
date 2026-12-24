@@ -9,7 +9,7 @@
 **[1] Anthropic：AI 扫描器助修复 2.1 万漏洞**
 📌 类型：AI赋能安全
 
-12 月 23 日，Anthropic 更新 OSS Scanner 早期结果：自 10 月上线以来，594 个开源项目加入，维护者已修复 21,337 个由该 AI 扫描器报告的问题；截至 12 月 15 日共发出 85,077 份报告，整体修复率 25%，其中高危/严重报告 12,253 份、修复 4,378 份（36%），高危修复中位时间 4.7 天。Anthropic 称 Claude 生成的补丁中 85% 解决问题且未引入新问题，维护者补丁该比例为 62%。该服务免费、自愿加入，新增通过 GitHub Security Advisory 披露与依赖风险提醒；以上为厂商自报数据，修复率可能受主动加入项目的选择偏差影响。
+12 月 22 日，Anthropic 更新 OSS Scanner 早期结果：自 10 月上线以来，594 个开源项目加入，维护者已修复 21,337 个由该 AI 扫描器报告的问题；截至 12 月 15 日共发出 85,077 份报告，整体修复率 25%，其中高危/严重报告 12,253 份、修复 4,378 份（36%），高危修复中位时间 4.7 天。Anthropic 称 Claude 生成的补丁中 85% 解决问题且未引入新问题，维护者补丁该比例为 62%。该服务免费、自愿加入，新增通过 GitHub Security Advisory 披露与依赖风险提醒；以上为厂商自报数据，修复率可能受主动加入项目的选择偏差影响。
 
 🔗 来源：[Anthropic 研究](https://www.anthropic.com/research/oss-scanner-dec-2026) · [The Hacker News 报道](https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html)
 
