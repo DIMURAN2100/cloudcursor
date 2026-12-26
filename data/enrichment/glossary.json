@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "terms": [
     {
       "term": "提示注入",
@@ -1692,6 +1692,13 @@
       "term": "安全监督代理",
       "en": "Security Oversight Agent",
       "definition": "Google DeepMind 在智能体工具调用到达主机或网络前执行确定性策略检查、必要时调用 LLM 判断意图的运行时组件。它把动作闸门前移，并为每次裁决留下可回溯的规则依据。",
+      "theme": "ai-self",
+      "dimension": "agent-security"
+    },
+    {
+      "term": "跨载体组合攻击",
+      "en": "Cross-Carrier Composition Attack",
+      "definition": "把恶意意图拆成互补的两部分，分别藏进技能、记忆、MCP 工具等不同载体，各自通过审查、单独无害，组合执行时可突破安全边界。防线应从逐组件扫描前移到运行时对跨组件调用链的判定与高权限确认。",
       "theme": "ai-self",
       "dimension": "agent-security"
     }

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-26",
+  "execSummary": [
+    {
+      "insight": "韩国关税厅 12 月 25 日通报，其旅客在线申报系统遭疑似 AI 辅助的网络攻击，12 月 22 日发现异常访问后已紧急阻断，约 86 万人的姓名、出生日期、护照号前三位等资料可能泄露，目前仍在调查入侵路径，尚无组织宣称负责。官方尚未说明 AI 的具体作用；面向公众的申报、登记系统应核对异常访问监测与应急阻断时限。"
+    },
+    {
+      "insight": "arXiv 12 月 24 日刊出的 Cross-Carrier Composition Attacks 论文提出智能体新攻击面：技能、记忆、MCP 工具等不同载体中的两个被篡改组件各自通过审查、单独使用均不违规，在同一任务组合后却能突破安全边界。其 CrossCraft 红队框架在三种载体配对上的攻击成功率为 50.8%，组件原任务完成率仅降 2.8 个百分点；逐组件扫描存在结构性盲区，需加入运行时组合策略与高权限调用确认。"
+    },
+    {
+      "insight": "Eclypsium 12 月 InfraTrust 报告指出，威胁行为体正越来越多使用 AI 代理发现并利用 Fortinet、F5、Cisco、Palo Alto Networks 等网络设备漏洞，报告期 18 家厂商的 4,499 个漏洞中 92 个可未认证远程利用；CISA KEV 新增 22 个漏洞中有 15 个被意大利 CSIRT Italia 指为 AI 代理攻击目标。Zscaler 的移动报告还显示，AI 已进入 Android 恶意软件控制与分发，数百个 AI 生成网页藏有隐藏提示注入，金融欺诈类移动恶意活动同比增加 176.5%。"
+    },
+    {
+      "insight": "美国防部 12 月 24 日发布 2026 网络战略非密摘要，要求加速 AI/ML 在网络任务中的采用、以机器速度开展威胁狩猎与自动化防御，并把前沿超级智能模型及其数据、算力与数字基础设施列为对手窃取与破坏的高价值目标。白宫超级智能工作组同期发布 18 页备忘录，要求联邦机构动用现有法定权限防范 AI 风险，并强调不以考虑不周的监管阻碍超级智能发展。"
+    },
+    {
+      "insight": "Palo Alto Networks 12 月 23 日宣布收购进攻性 AI 安全公司 Terra Security，后者的 AI 代理群可探测 Web 应用、API、AI 系统与云资产，把单个弱点串成攻击路径、确认可利用性并施加临时虚拟补丁。Anthropic 的 OSS Scanner 自 10 月起有 594 个开源项目接入，截至 12 月 15 日发出 85,077 条报告，维护者已修复 21,337 个问题；AI 漏洞发现放量后，企业需为上游报告激增预留验证与修复人力。"
+    }
+  ],
+  "classifications": {
+    "2026-12-26-brief-e5662ecc4868#1": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    },
+    "2026-12-26-brief-e5662ecc4868#4": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    },
+    "2026-12-26-brief-e5662ecc4868#6": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    },
+    "2026-12-26-brief-e5662ecc4868#7": {
+      "theme": "ai-defense",
+      "dimension": "ai-vuln-hunting"
+    }
+  }
+}
