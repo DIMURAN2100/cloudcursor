@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "execSummary": [
+    {
+      "insight": "12 月 26 日财新报道，国内超过 50 家支付企业遭遇 AI 驱动的网络攻击，部分损失达数百万元。攻击者利用 ERP 与 OA 系统漏洞进入内网，篡改系统代码、操纵银企直连接口并发送虚假转账指令，至少一起案例还侵入第四方服务商接口。金蝶建议启用网银交易二次审批、收款方白名单与交易限额，必要时暂停银企直连；受影响名单与攻击者身份尚未获官方确认。"
+    },
+    {
+      "insight": "12 月 26 日奥兰多健康确认，其 IT 系统中断由 AI 驱动的黑客工具 Artex 造成：机构主动下线部分系统，急诊改用纸质流程，完整恢复仍需等待第三方安全证明，可能需数天至数周。JPCERT/CC 通报的日本案例中，AI 代理框架从 15:14 开始探测，不到 5 小时即完成 Webshell 部署、提权、抓取凭证、窃取数据库备份与清痕；打补丁后仍需排查 Webshell 与已泄露凭证。"
+    },
+    {
+      "insight": "12 月 27 日 NVD 收录两起 MCP 相关漏洞：OpenCOOP 的 opencode-plugin 在 host 模式下缺失鉴权，远程访问其监听端口或公网隧道即可经 /mcp、/sse、/messages 调用读写文件工具；ecc-universal 将未清理的 MCP 服务器名拼入重连命令，提示注入触发失败调用后可在开发者主机执行系统命令。两者已分别在 1.15.0 与 2.2.2 修复，部署方应收紧 MCP 监听、关闭公网隧道并对端点强制认证。"
+    },
+    {
+      "insight": "12 月 26 日 NVD 收录 llm-d-router 0.4.0 至 1.1.0 的 pd-sidecar 漏洞（CVSS 7.5）：未认证攻击者发送携带 prompt_logprobs 的超长提示词，即可让缓冲响应占用数 GB 内存，导致 sidecar 被 OOM 杀死、已路由请求失败。上游已通过 PR #5295 修复，部署方应升级至包含该提交的版本，并对推理路由入口启用鉴权与请求体限制。"
+    }
+  ],
+  "classifications": {
+    "2026-12-28-brief-e1069e4cea13#1": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    },
+    "2026-12-28-brief-e1069e4cea13#2": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    },
+    "2026-12-28-brief-e1069e4cea13#3": {
+      "theme": "ai-defense",
+      "dimension": "detection-intel"
+    },
+    "2026-12-28-brief-e1069e4cea13#6": {
+      "theme": "ai-self",
+      "dimension": "agent-security"
+    }
+  }
+}
